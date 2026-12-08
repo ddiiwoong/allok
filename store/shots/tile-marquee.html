@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        width: 1400px;
+        height: 560px;
+        overflow: hidden;
+        font-family: "Apple SD Gothic Neo", sans-serif;
+        color: #1f2430;
+        background:
+          radial-gradient(circle at 92% -6%, rgba(255, 212, 59, 0.6), transparent 46%),
+          radial-gradient(circle at 0% 108%, rgba(140, 233, 154, 0.32), transparent 42%),
+          #f4efe6;
+        word-break: keep-all;
+      }
+      .wrap { position: relative; width: 1400px; height: 560px; padding: 74px 70px; }
+      img.ico { width: 76px; height: 76px; display: block; margin-bottom: 24px; }
+      h1 { margin: 0 0 14px; font-size: 62px; font-weight: 800; letter-spacing: -0.045em; }
+      p { margin: 0; font-size: 23px; line-height: 1.6; color: #4b5563; max-width: 560px; }
+      .pen {
+        background-image: linear-gradient(#ffd43b, #ffd43b);
+        background-repeat: no-repeat;
+        background-position: 0 86%;
+        background-size: 100% 0.4em;
+        padding: 0 0.08em;
+      }
+      .shot {
+        position: absolute;
+        right: -56px;
+        top: 76px;
+        width: 700px;
+        height: 484px;
+        border-radius: 14px 14px 0 0;
+        overflow: hidden;
+        background: #fff;
+        box-shadow: 0 34px 80px rgba(31, 36, 48, 0.26);
+      }
+      .shot img { display: block; width: 900px; margin: -108px 0 0 -26px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <img class="ico" src="icon128.png" alt="" />
+      <h1>알록</h1>
+      <p>정해 둔 낱말을 <span class="pen">모든 페이지에서</span> 찾아 색칠합니다.<br />색 일곱 가지 · 단어 단위 · 정규식 · 사이트별 끄기.</p>
+      <div class="shot"><img src="page-full.png" alt="하이라이트된 기사" /></div>
+    </div>
+  </body>
+</html>

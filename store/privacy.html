@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>알록 개인정보 처리방침</title>
+    <meta name="description" content="Chrome 확장 '알록'의 개인정보 처리방침. 알록은 어떤 개인정보도 수집하거나 외부로 보내지 않습니다." />
+    <meta name="robots" content="index, follow" />
+    <style>
+      :root { --ink: #1f2430; --muted: #5b6472; --line: #e5e7eb; --cream: #f4efe6; --yellow: #ffd43b; }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        padding: 0 20px 80px;
+        background: var(--cream);
+        color: var(--ink);
+        font-family: "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+        line-height: 1.75;
+        word-break: keep-all;
+      }
+      .wrap { max-width: 740px; margin: 0 auto; padding-top: 56px; }
+      h1 { font-size: 30px; letter-spacing: -0.03em; margin: 0 0 6px; }
+      h1 .pen {
+        background-image: linear-gradient(var(--yellow), var(--yellow));
+        background-repeat: no-repeat;
+        background-position: 0 84%;
+        background-size: 100% 0.4em;
+        padding: 0 0.08em;
+      }
+      .meta { color: var(--muted); font-size: 14px; margin: 0 0 28px; }
+      h2 { font-size: 19px; letter-spacing: -0.02em; margin: 34px 0 8px; }
+      p, li { font-size: 16px; }
+      ul { padding-left: 20px; }
+      li { margin-bottom: 6px; }
+      .card {
+        margin: 22px 0;
+        padding: 18px 20px;
+        border: 1px solid var(--line);
+        border-radius: 4px 14px 4px 14px;
+        background: #fffdf7;
+      }
+      table { width: 100%; border-collapse: collapse; margin: 10px 0 4px; font-size: 15px; }
+      th, td { border-bottom: 1px solid var(--line); padding: 9px 8px; text-align: left; vertical-align: top; }
+      th { background: #fffdf7; font-weight: 600; white-space: nowrap; }
+      code { font-size: 14px; background: #fffdf7; border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; }
+      footer { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+      a { color: #1f2430; text-underline-offset: 3px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>알록 <span class="pen">개인정보 처리방침</span></h1>
+      <p class="meta">Chrome 확장 프로그램 &lt;알록&gt; · 시행일 2026년 12월 9일</p>
+
+      <div class="card">
+        <strong>알록은 개인정보를 수집하지 않습니다.</strong> 바깥으로 나가는 네트워크 요청이 없고,
+        분석 도구나 광고를 넣지 않았으며, 원격 코드를 내려받아 실행하지 않습니다. 사용자가 입력한
+        키워드와 설정은 브라우저 안에만 있습니다.
+      </div>
+
+      <h2>저장하는 것</h2>
+      <p>알록이 저장하는 것은 사용자가 직접 넣은 설정뿐입니다.</p>
+      <ul>
+        <li>키워드 목록과 각 키워드의 색, 사용 여부, 단어 단위 · 대소문자 구분 · 정규식 선택</li>
+        <li>적용 범위(모든 사이트 / 제외 목록 / 허용 목록)와 그 목록에 적은 주소</li>
+        <li>동작 설정(페이지당 최대 매치 수, 배지 표시, 부드러운 스크롤)</li>
+      </ul>
+      <p>
+        이 값들은 Chrome 확장 저장소(<code>chrome.storage.sync</code>)에 들어갑니다. Chrome 계정으로
+        로그인해 동기화를 켜 두었다면 Chrome이 같은 계정의 다른 기기로 이 설정을 옮깁니다. 그 동기화는
+        Chrome의 기능이고 Google이 운영하며, 알록의 서버는 존재하지 않습니다.
+      </p>
+
+      <h2>페이지 내용</h2>
+      <p>
+        알록은 보고 있는 페이지의 글자를 읽어 키워드와 맞는 자리를 찾습니다. 읽은 내용은 그 순간
+        메모리에서만 쓰이고, 저장하거나 어디로도 보내지 않습니다. 하이라이트는 CSS Custom Highlight
+        API로 그리므로 페이지의 HTML 자체를 고치지도 않습니다. 입력창과 비밀번호 칸의 글자는 이 방식의
+        적용 대상이 아닙니다.
+      </p>
+
+      <h2>권한을 쓰는 이유</h2>
+      <table>
+        <tbody>
+          <tr>
+            <th><code>storage</code></th>
+            <td>위에 적은 키워드와 설정을 저장하고 다시 읽기 위해서입니다.</td>
+          </tr>
+          <tr>
+            <th><code>activeTab</code></th>
+            <td>
+              툴바 팝업이 지금 보고 있는 탭에게 매치 수를 묻고 "다음 매치로 이동" 같은 명령을 보내기
+              위해서입니다.
+            </td>
+          </tr>
+          <tr>
+            <th><code>contextMenus</code></th>
+            <td>페이지에서 글자를 선택하고 우클릭해 키워드로 더하는 메뉴를 넣기 위해서입니다.</td>
+          </tr>
+          <tr>
+            <th>모든 사이트 접근</th>
+            <td>
+              키워드를 어느 페이지에서나 찾으려면 그 페이지에서 코드가 돌아야 합니다. 그래서 설치할 때
+              "모든 사이트의 데이터를 읽고 변경" 경고가 보입니다. 알록은 이 접근으로 글자를 읽어 색칠하는
+              일만 하고, 읽은 것을 모으거나 보내지 않습니다. 설정에서 제외 목록이나 허용 목록을 쓰면 특정
+              사이트에서 아예 돌지 않게 할 수 있습니다.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>제3자 제공</h2>
+      <p>
+        제공하지 않습니다. 알록은 데이터를 수집하지 않으므로 팔거나 넘길 것이 없습니다. 승인된 용도 외로
+        쓰지 않으며, 신용도 평가나 대출 심사 같은 목적에 쓰지 않습니다.
+      </p>
+
+      <h2>지우는 방법</h2>
+      <p>
+        설정 페이지에서 키워드와 목록을 지우면 저장소에서 사라집니다. 확장을 삭제하면 Chrome이 확장
+        저장소를 함께 지웁니다. 동기화를 켜 두었다면 같은 계정의 다른 기기에서도 사라집니다.
+      </p>
+
+      <h2>바뀔 때</h2>
+      <p>
+        처리방침이 바뀌면 이 페이지를 고치고 맨 위의 시행일을 함께 올립니다. 수집하는 데이터가 생기는
+        변경이라면 확장 업데이트 설명에 먼저 적습니다.
+      </p>
+
+      <h2>문의</h2>
+      <p>
+        저장소의 이슈로 알려 주세요 —
+        <a href="https://github.com/ddiiwoong/allok/issues">github.com/ddiiwoong/allok/issues</a>
+      </p>
+
+      <footer>알록 — 정해 둔 낱말을 모든 페이지에서 찾아 색칠하는 Chrome 확장</footer>
+    </div>
+  </body>
+</html>

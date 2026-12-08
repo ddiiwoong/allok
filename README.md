@@ -55,6 +55,12 @@ tools/make-icons.swift     아이콘 PNG 4장 생성(CoreGraphics, macOS)
 swift tools/make-icons.swift
 ```
 
+## 스토어 제출
+
+`store/LISTING.md` 에 Chrome 웹 스토어 대시보드에 넣을 글과 자료, 남은 수동 단계가 있다. 스크린샷과
+프로모션 타일은 `bash store/shots/make-shots.sh` 로 다시 만든다(macOS). 개인정보 처리방침은
+`store/privacy.html` 이고 공개 URL 로 올려야 한다.
+
 ## 권한
 
 `storage`, `activeTab`, `contextMenus` 세 개만 쓴다. 다만 콘텐츠 스크립트가 `<all_urls>`에 주입되므로 설치할 때 "모든 사이트의 데이터를 읽고 변경" 경고가 뜬다. 허용 목록 사이트에만 주입하도록 바꿀 수 있고, 그러면 사이트마다 한 번씩 허용을 눌러야 한다.

@@ -154,16 +154,22 @@ function renderSettings() {
   const host = hlHostOf(tab?.url || '');
   const label = el('site-label');
   const box = el('site-off');
+  const wrap = label.closest('.site');
   if (!host) {
     box.disabled = true;
     label.textContent = '사이트 없음';
+    if (wrap) wrap.title = '이 페이지에는 적용되지 않습니다';
     return;
   }
-  label.textContent = `${host} 끄기`;
+  // 호스트 이름은 길이 제한이 없어서(긴 서브도메인·국가 코드) 340px 팝업의 하단
+  // 한 줄을 밀어낸다. 보이는 글자는 고정하고 어느 사이트인지는 툴팁으로 알린다.
+  label.textContent = '이 사이트 끄기';
+  if (wrap) wrap.title = `${host} 에서 끄기`;
   // 사이트별 끄기는 blocklist 모드에서만 뜻이 있다. allowlist 모드면 설정 페이지로.
   if (settings.siteMode === 'allowlist') {
     box.disabled = true;
-    label.textContent = `${host} (허용 목록 모드)`;
+    label.textContent = '허용 목록 모드';
+    if (wrap) wrap.title = `${host} · 허용 목록 모드에서는 설정 페이지에서 바꿉니다`;
     return;
   }
   box.disabled = false;

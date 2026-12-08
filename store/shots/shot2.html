@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="stage.css" />
+    <style>
+      ul.points li { margin-bottom: 15px; }
+    </style>
+  </head>
+  <body>
+    <div class="stage">
+      <h1>색 <span class="pen">일곱 가지</span>, 낱말마다 규칙 따로</h1>
+      <p class="sub">툴바 아이콘을 누르면 바로 더하고 끄고 지웁니다.</p>
+
+      <div class="popup-float" style="left: 60px; top: 176px; height: 406px">
+        <img src="popup.png" alt="알록 팝업" />
+      </div>
+
+      <div style="position: absolute; left: 470px; top: 172px; width: 750px">
+        <ul class="points">
+          <li>
+            <span class="d" style="background: #ffe066"></span>
+            <b>색 일곱 가지</b>
+            <small>낱말마다 색을 따로 줘서 무엇이 어디 있는지 한눈에 가립니다.</small>
+          </li>
+          <li>
+            <span class="d" style="background: #8ce99a"></span>
+            <b>단어 단위 — 한글에도 맞습니다</b>
+            <small>'서울'이 '서울시'에 걸리지 않습니다. 유니코드 기준으로 가립니다.</small>
+          </li>
+          <li>
+            <span class="d" style="background: #faa2c1"></span>
+            <b>정규식</b>
+            <small><code>\d+GWh</code> 처럼 모양으로 찾습니다. 설정에서 저장 전에 검사합니다.</small>
+          </li>
+          <li>
+            <span class="d" style="background: #74c0fc"></span>
+            <b>매치 사이 이동</b>
+            <small>Alt+Shift+K 다음 · Alt+Shift+J 이전. 지금 보는 매치는 주황으로 구분합니다.</small>
+          </li>
+          <li>
+            <span class="d" style="background: #ffc078"></span>
+            <b>글자를 선택하고 우클릭</b>
+            <small>읽다가 걸린 낱말을 그 자리에서 목록에 더합니다.</small>
+          </li>
+          <li>
+            <span class="d" style="background: #d0bfff"></span>
+            <b>사이트별로 끄기</b>
+            <small>이 사이트만 빼거나, 정한 사이트에서만 켭니다.</small>
+          </li>
+          <li>
+            <span class="d" style="background: #66d9e8"></span>
+            <b>설정 내보내기 · 가져오기</b>
+            <small>JSON 한 파일로 옮깁니다. 기기 사이 동기화는 Chrome 계정으로 됩니다.</small>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </body>
+</html>

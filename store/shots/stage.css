@@ -1,0 +1,132 @@
+/* 스토어 스크린샷 무대. 한 장이 정확히 1280x800 이다. */
+* { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  width: 1280px;
+  height: 800px;
+  overflow: hidden;
+  font-family: "Apple SD Gothic Neo", sans-serif;
+  color: #1f2430;
+  background:
+    radial-gradient(circle at 86% -10%, rgba(255, 212, 59, 0.5), transparent 46%),
+    radial-gradient(circle at 6% 110%, rgba(140, 233, 154, 0.3), transparent 44%),
+    #f4efe6;
+  word-break: keep-all;
+}
+
+.stage { position: relative; width: 1280px; height: 800px; padding: 44px 60px; }
+
+h1 {
+  margin: 0 0 6px;
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+
+.sub { margin: 0; font-size: 18px; color: #5b6472; letter-spacing: -0.01em; }
+
+/* 형광펜 강조 */
+.pen {
+  background-image: linear-gradient(#ffd43b, #ffd43b);
+  background-repeat: no-repeat;
+  background-position: 0 84%;
+  background-size: 100% 0.42em;
+  padding: 0 0.08em;
+}
+
+/* ---- 브라우저 창 ---- */
+.win {
+  position: absolute;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 30px 70px rgba(31, 36, 48, 0.22), 0 2px 0 rgba(31, 36, 48, 0.06);
+  overflow: hidden;
+}
+
+.chrome-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 46px;
+  padding: 0 14px;
+  background: #e8eaed;
+  border-bottom: 1px solid #d5d8dc;
+}
+
+.dots { display: flex; gap: 6px; }
+.dots i { width: 11px; height: 11px; border-radius: 50%; background: #c6cad0; }
+
+.addr {
+  flex: 1;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: #fff;
+  color: #6b7280;
+  font-size: 12.5px;
+}
+
+.ext-icons { display: flex; align-items: center; gap: 10px; }
+.ext-icons .other { width: 18px; height: 18px; border-radius: 5px; background: #b9bdc4; }
+
+.badged { position: relative; display: inline-flex; }
+.badged img { width: 20px; height: 20px; display: block; }
+.badged b {
+  position: absolute;
+  right: -7px;
+  bottom: -5px;
+  min-width: 17px;
+  height: 13px;
+  padding: 0 3px;
+  border-radius: 4px;
+  background: #ef6c00;
+  color: #fff;
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 13px;
+  text-align: center;
+}
+
+.viewport { position: relative; overflow: hidden; background: #fff; }
+.viewport img { display: block; width: 100%; }
+
+/* 팝업 오버레이 */
+.popup-float {
+  position: absolute;
+  width: 340px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 22px 50px rgba(31, 36, 48, 0.3);
+}
+.popup-float img { display: block; width: 340px; }
+
+.caption {
+  position: absolute;
+  font-size: 15.5px;
+  color: #5b6472;
+}
+
+ul.points { margin: 0; padding: 0; list-style: none; }
+ul.points li {
+  position: relative;
+  margin-bottom: 20px;
+  padding-left: 30px;
+  font-size: 19px;
+  line-height: 1.5;
+  letter-spacing: -0.015em;
+}
+ul.points li b { font-weight: 700; }
+ul.points li span.d {
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 15px;
+  height: 15px;
+  border-radius: 4px;
+}
+ul.points li small { display: block; font-size: 15px; color: #6b7280; margin-top: 2px; }
