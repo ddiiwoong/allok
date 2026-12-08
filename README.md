@@ -42,15 +42,17 @@ src/content/highlight.css  ::highlight() 규칙. palette.js 의 bg/fg 와 값이
 src/popup/                 툴바 팝업(키워드 추가·삭제, 매치 이동, 사이트 끄기)
 src/options/               설정 페이지(사이트 모드, 목록, 내보내기·가져오기)
 src/background/            서비스 워커(컨텍스트 메뉴, 단축키, 배지)
-tools/make_icons.py        아이콘 PNG 4장 생성(표준 라이브러리만 씀)
+tools/make-icons.swift     아이콘 PNG 4장 생성(CoreGraphics, macOS)
 ```
 
 색을 더하거나 바꿀 때는 `src/lib/palette.js`의 `HL_PALETTE`와 `src/content/highlight.css`의 `::highlight()` 규칙을 **함께** 고쳐야 한다. 한쪽만 바꾸면 미리보기 색과 실제 하이라이트 색이 달라진다.
 
-아이콘 재생성:
+아이콘은 크림색 종이 위를 노란 형광 띠가 가로지르는 그림이다. **128·48은 띠 위에 `알록` 글자**가 있고, **16·32는 글자를 빼고 띠만** 남긴다 — 그 크기에서는 한글 두 글자가 뭉개져 읽히지 않는다. 작은 두 장에는 1px 잉크 테두리를 두르는데, 크림 바탕이 Chrome 밝은 툴바(`#f1f3f4`)와 밝기가 거의 같아 테두리가 없으면 띠만 공중에 뜬 것처럼 보인다.
+
+재생성:
 
 ```
-python3 tools/make_icons.py
+swift tools/make-icons.swift
 ```
 
 ## 권한
