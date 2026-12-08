@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <title>알록</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="bar">
+      <h1>알록</h1>
+      <label class="switch" title="전체 켜기/끄기 (Alt+Shift+H)">
+        <input type="checkbox" id="master" />
+        <span class="track" aria-hidden="true"></span>
+        <span class="switch-text" id="master-text">켜짐</span>
+      </label>
+    </header>
+
+    <p class="notice" id="notice" hidden></p>
+
+    <form id="add-form" class="add">
+      <label class="sr-only" for="keyword">추가할 키워드</label>
+      <input
+        type="text"
+        id="keyword"
+        placeholder="키워드를 입력하고 Enter"
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <button type="submit" id="add-btn">추가</button>
+      <fieldset class="swatches" id="swatches">
+        <legend class="sr-only">색 고르기</legend>
+      </fieldset>
+      <div class="flags">
+        <label><input type="checkbox" id="whole-word" /> 단어 단위</label>
+        <label><input type="checkbox" id="case-sensitive" /> 대소문자 구분</label>
+      </div>
+    </form>
+
+    <ul class="rules" id="rules"></ul>
+    <p class="empty" id="empty" hidden>
+      키워드가 없습니다. 위에 입력하거나, 페이지에서 글자를 선택하고 우클릭해 추가하세요.
+    </p>
+
+    <footer class="bar foot">
+      <div class="count" id="count" role="status" aria-live="polite">매치 0개</div>
+      <div class="nav">
+        <button type="button" id="prev" title="이전 매치 (Alt+Shift+J)" aria-label="이전 매치">←</button>
+        <button type="button" id="next" title="다음 매치 (Alt+Shift+K)" aria-label="다음 매치">→</button>
+      </div>
+      <label class="site" title="이 사이트에서만 끄기">
+        <input type="checkbox" id="site-off" />
+        <span id="site-label">이 사이트 끄기</span>
+      </label>
+      <button type="button" id="open-options" class="link">설정</button>
+    </footer>
+
+    <script src="/src/lib/palette.js"></script>
+    <script src="/src/lib/store.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

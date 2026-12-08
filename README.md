@@ -1,0 +1,60 @@
+# 알록
+
+정해 둔 낱말을 모든 웹페이지에서 자동으로 색칠하고, 매치 사이를 오가는 Chrome 확장. Manifest V3, 빌드 단계 없음.
+
+이름은 **알록**(알록알록 — 여러 빛깔 점·줄이 뚜렷한 무늬를 이룬 모양)이다. 화면과 스토어에는 한글 그대로 쓰고, 주소·저장소·파일 이름처럼 로마자만 되는 자리에는 소문자 `allok`을 쓴다.
+
+## 설치
+
+Chrome에서 `chrome://extensions` → 개발자 모드 켜기 → **압축해제된 확장 프로그램을 로드** → 이 폴더 선택.
+
+Chrome 105 이상이 필요하다(CSS Custom Highlight API).
+
+## 기능
+
+- 키워드 여러 개 + 색 7종. 저장한 키워드는 모든 페이지에 자동으로 적용된다
+- 키워드별 **단어 단위 / 대소문자 구분 / 정규식** 토글
+- 매치 개수를 툴바 배지에 표시
+- `Alt+Shift+K` / `Alt+Shift+J` 로 매치 사이 이동(현재 매치는 주황색으로 구분), `Alt+Shift+H` 로 전체 켜기·끄기
+- 페이지에서 글자를 선택하고 우클릭해 바로 추가
+- 사이트별 끄기, 제외 목록 / 허용 목록 모드
+- 설정 JSON 내보내기·가져오기
+
+## 기술 선택
+
+DOM에 `<mark>`를 끼워 넣는 옛 방식 대신 **CSS Custom Highlight API**를 쓴다. 텍스트 노드를 훑어 `Range`만 모아 `CSS.highlights`에 넘기므로 **DOM을 전혀 건드리지 않는다** — React·Vue 페이지가 깨지지 않고, 페이지가 다시 그려도 하이라이트가 남는다.
+
+대가는 두 가지다.
+
+- Chrome 105 이상에서만 동작한다
+- `input` / `textarea` 안의 글자에는 적용되지 않고, 배경색·글자색 외의 스타일(테두리, 둥근 모서리)을 줄 수 없다
+
+**단어 단위** 판정은 `\b`를 쓰지 않는다. `\b`는 ASCII 기준이라 한글에서 맞지 않으므로 유니코드 lookaround(`(?<![\p{L}\p{N}_])`)로 구현했다. `서울`이 `서울시`에 걸리지 않는다.
+
+## 구조
+
+```
+manifest.json              MV3 매니페스트
+src/lib/palette.js         색 7종과 기본 설정값. 콘텐츠 스크립트·팝업·설정·서비스 워커가 모두 읽는다
+src/lib/store.js           chrome.storage 래퍼
+src/content/highlighter.js 텍스트 노드 훑기, Range 수집, CSS.highlights 등록, 매치 이동
+src/content/highlight.css  ::highlight() 규칙. palette.js 의 bg/fg 와 값이 같아야 한다
+src/popup/                 툴바 팝업(키워드 추가·삭제, 매치 이동, 사이트 끄기)
+src/options/               설정 페이지(사이트 모드, 목록, 내보내기·가져오기)
+src/background/            서비스 워커(컨텍스트 메뉴, 단축키, 배지)
+tools/make_icons.py        아이콘 PNG 4장 생성(표준 라이브러리만 씀)
+```
+
+색을 더하거나 바꿀 때는 `src/lib/palette.js`의 `HL_PALETTE`와 `src/content/highlight.css`의 `::highlight()` 규칙을 **함께** 고쳐야 한다. 한쪽만 바꾸면 미리보기 색과 실제 하이라이트 색이 달라진다.
+
+아이콘 재생성:
+
+```
+python3 tools/make_icons.py
+```
+
+## 권한
+
+`storage`, `activeTab`, `contextMenus` 세 개만 쓴다. 다만 콘텐츠 스크립트가 `<all_urls>`에 주입되므로 설치할 때 "모든 사이트의 데이터를 읽고 변경" 경고가 뜬다. 허용 목록 사이트에만 주입하도록 바꿀 수 있고, 그러면 사이트마다 한 번씩 허용을 눌러야 한다.
+
+바깥으로 나가는 네트워크 요청은 없다. 키워드와 설정은 `chrome.storage`에만 있다.
