@@ -99,7 +99,10 @@
         // "N번째" 표시와 페이지의 주황 매치가 같은 상태를 가리키게 하려는 것이다.
         for (let i = 0; i < 3; i += 1) await window.__hlMessage({ type: 'HL_NAV', direction: 1 });
         const state = await window.__hlMessage({ type: 'HL_STATE' });
-        document.title = JSON.stringify(state);
+        // 색칠한 뒤의 단락 HTML 도 함께 싣는다. shot5 가 "DOM 을 건드리지 않는다"고
+        // 주장하므로, 그 주장을 그림에 적기 전에 실제 HTML 로 확인하려는 것이다.
+        const p = document.querySelectorAll('.wrap p')[2];
+        document.title = JSON.stringify({ state, nodes: p.childNodes.length, html: p.innerHTML.trim().slice(0, 150) });
       }, 900);
     </script>
   </body>

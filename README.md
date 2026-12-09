@@ -57,9 +57,13 @@ swift tools/make-icons.swift
 
 ## 스토어 제출
 
-`store/LISTING.md` 에 Chrome 웹 스토어 대시보드에 넣을 글과 자료, 남은 수동 단계가 있다. 스크린샷과
-프로모션 타일은 `bash store/shots/make-shots.sh` 로 다시 만든다(macOS). 개인정보 처리방침은
-`store/privacy.html` 이고 공개 URL 로 올려야 한다.
+`store/LISTING.md` 에 Chrome 웹 스토어 대시보드에 넣을 글과 자료, 남은 수동 단계가 있다(영어 문구는
+`store/LISTING.en.md`). 스크린샷 다섯 장과 프로모션 타일은 `bash store/shots/make-shots.sh` 로 다시
+만든다(macOS).
+
+개인정보 처리방침의 원본은 `store/privacy.html` 하나이고, `bash store/publish-privacy.sh` 가 공개
+저장소 [ddiiwoong/allok-privacy](https://github.com/ddiiwoong/allok-privacy) 로 올린다. 게시된 글은
+<https://ddiiwoong.github.io/allok-privacy/> 이며 사본을 손으로 고치지 않는다.
 
 ## 권한
 

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="stage.css" />
+    <style>
+      .cards { position: absolute; left: 60px; top: 156px; display: flex; gap: 24px; }
+      .card {
+        width: 566px;
+        border-radius: 12px;
+        background: #fffdf7;
+        border: 1px solid #e3ded2;
+        overflow: hidden;
+        box-shadow: 0 18px 44px rgba(31, 36, 48, 0.12);
+      }
+      .card header {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        padding: 14px 20px;
+        border-bottom: 1px solid #ece7db;
+      }
+      .card header b { font-size: 17px; letter-spacing: -0.02em; }
+      .card header span { font-size: 13px; color: #6b7280; }
+      .card .body { padding: 16px 20px 18px; }
+      pre {
+        margin: 0 0 13px;
+        font: 12.5px/1.7 "SF Mono", Menlo, monospace;
+        white-space: pre-wrap;
+        word-break: break-all;
+        color: #374151;
+      }
+      pre .tag { background: #ffe0e6; color: #b42318; border-radius: 3px; padding: 0 2px; }
+      .verdict { font-size: 14px; line-height: 1.6; margin-bottom: 12px; }
+      .bad { color: #b42318; }
+      .good { color: #15803d; }
+      .stat {
+        display: inline-block;
+        padding: 5px 11px;
+        border-radius: 999px;
+        font: 600 12.5px/1.4 "SF Mono", Menlo, monospace;
+      }
+      .stat.bad { background: #fdeceb; color: #b42318; }
+      .stat.good { background: #e7f6ec; color: #15803d; }
+
+      .strip-label {
+        position: absolute;
+        left: 60px;
+        top: 452px;
+        font-size: 13px;
+        letter-spacing: -0.01em;
+        color: #5b6472;
+      }
+      .strip {
+        position: absolute;
+        left: 60px;
+        top: 476px;
+        width: 1160px;
+        height: 124px;
+        border-radius: 10px;
+        overflow: hidden;
+        background: #fff;
+        border: 1px solid #e3ded2;
+        box-shadow: 0 12px 30px rgba(31, 36, 48, 0.1);
+      }
+      .strip img { display: block; width: 1160px; margin: -452px 0 0 -8px; }
+
+      .note {
+        position: absolute;
+        left: 60px;
+        top: 630px;
+        width: 1160px;
+        font-size: 14.5px;
+        line-height: 1.7;
+        color: #5b6472;
+      }
+      .note small { display: block; margin-top: 4px; font-size: 13px; color: #8a9099; }
+    </style>
+  </head>
+  <body>
+    <div class="stage">
+      <h1>페이지의 HTML 을 <span class="pen">건드리지 않습니다</span></h1>
+      <p class="sub">React · Vue 로 만든 화면이 깨지지 않고, 다시 그려도 하이라이트가 남습니다.</p>
+
+      <div class="cards">
+        <div class="card">
+          <header><b>태그를 끼워 넣는 방식</b><span>옛 하이라이터들</span></header>
+          <div class="body">
+            <pre>&lt;p&gt;… 소재는 <span class="tag">&lt;mark&gt;</span>리튬<span class="tag">&lt;/mark&gt;</span> 금속과 …
+… <span class="tag">&lt;mark&gt;</span>리튬<span class="tag">&lt;/mark&gt;</span> 덴드라이트가 …
+… <span class="tag">&lt;mark&gt;</span>양극재<span class="tag">&lt;/mark&gt;</span> 쪽도 …
+기존 <span class="tag">&lt;mark&gt;</span>양극재<span class="tag">&lt;/mark&gt;</span>를 그대로 …&lt;/p&gt;</pre>
+            <div class="verdict bad">
+              프레임워크가 관리하는 DOM 이 어긋나고, 페이지가 다시 그려지면 하이라이트가 사라집니다.
+            </div>
+            <span class="stat bad">자식 노드 9개 · 끼워 넣은 요소 4개</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <header><b>알록</b><span>CSS Custom Highlight API</span></header>
+          <div class="body">
+            <pre>&lt;p&gt;… 소재는 리튬 금속과 …
+… 리튬 덴드라이트가 …
+… 양극재 쪽도 …
+기존 양극재를 그대로 …&lt;/p&gt;</pre>
+            <div class="verdict good">
+              끼워 넣은 요소가 없으니 프레임워크가 눈치채지 못하고, 다시 그려도 그대로 남습니다.
+            </div>
+            <span class="stat good">자식 노드 1개 · 끼워 넣은 요소 0개</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="strip-label">색칠된 그 단락 — 네 곳이 칠해져 있는데 HTML 은 위 오른쪽 그대로입니다</div>
+      <div class="strip"><img src="page-full.png" alt="색칠된 단락" /></div>
+
+      <p class="note">
+        오른쪽 숫자는 실제로 색칠한 뒤 그 단락의 <code>innerHTML</code> 을 읽어 확인한 값입니다.
+        <small>대가: Chrome 105 이상이 필요하고, 입력창 안의 글자에는 적용되지 않습니다.</small>
+      </p>
+    </div>
+  </body>
+</html>

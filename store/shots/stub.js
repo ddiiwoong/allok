@@ -13,7 +13,9 @@
 //   - 팝업 · 설정: 등록된 핸들러가 없으므로 TAB_STATE 를 돌려준다. 이 숫자는
 //     같은 규칙으로 기사 페이지를 렌더해 측정한 값을 적어 둔 것이다(아래 주석).
 
-window.HL_SHOT_RULES = [
+// 아래 세 값은 쪽에서 먼저 정해 두면 그것을 쓴다(page2.html 처럼 다른 규칙으로
+// 렌더하는 쪽이 있다). 정해 두지 않았으면 이 기본값을 쓴다.
+window.HL_SHOT_RULES = window.HL_SHOT_RULES || [
   { id: 'r1', text: '전고체', color: 'yellow', enabled: true, wholeWord: false, caseSensitive: false, regex: false },
   { id: 'r2', text: '리튬', color: 'green', enabled: true, wholeWord: true, caseSensitive: false, regex: false },
   { id: 'r3', text: '양극재', color: 'blue', enabled: true, wholeWord: false, caseSensitive: false, regex: false },
@@ -21,7 +23,7 @@ window.HL_SHOT_RULES = [
   { id: 'r5', text: '\\d+(?:\\.\\d+)?GWh', color: 'pink', enabled: true, wholeWord: false, caseSensitive: false, regex: true },
 ];
 
-window.HL_SHOT_SETTINGS = {
+window.HL_SHOT_SETTINGS = window.HL_SHOT_SETTINGS || {
   enabled: true,
   siteMode: 'blocklist',
   blocklist: ['mail.google.com', 'docs.google.com'],
