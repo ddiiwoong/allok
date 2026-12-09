@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Allok — Privacy Policy</title>
+    <meta name="description" content="Privacy policy for the Chrome extension 알록 (Allok). It collects no personal data and sends nothing anywhere." />
+    <meta name="robots" content="index, follow" />
+    <style>
+      :root { --ink: #1f2430; --muted: #5b6472; --line: #e5e7eb; --cream: #f4efe6; --yellow: #ffd43b; }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        padding: 0 20px 80px;
+        background: var(--cream);
+        color: var(--ink);
+        font-family: "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+        line-height: 1.75;
+      }
+      .wrap { max-width: 740px; margin: 0 auto; padding-top: 56px; }
+      h1 { font-size: 30px; letter-spacing: -0.02em; margin: 0 0 6px; }
+      h1 .pen {
+        background-image: linear-gradient(var(--yellow), var(--yellow));
+        background-repeat: no-repeat;
+        background-position: 0 84%;
+        background-size: 100% 0.4em;
+        padding: 0 0.08em;
+      }
+      .meta { color: var(--muted); font-size: 14px; margin: 0 0 28px; }
+      h2 { font-size: 19px; letter-spacing: -0.01em; margin: 34px 0 8px; }
+      p, li { font-size: 16px; }
+      ul { padding-left: 20px; }
+      li { margin-bottom: 6px; }
+      .card {
+        margin: 22px 0;
+        padding: 18px 20px;
+        border: 1px solid var(--line);
+        border-radius: 4px 14px 4px 14px;
+        background: #fffdf7;
+      }
+      table { width: 100%; border-collapse: collapse; margin: 10px 0 4px; font-size: 15px; }
+      th, td { border-bottom: 1px solid var(--line); padding: 9px 8px; text-align: left; vertical-align: top; }
+      th { background: #fffdf7; font-weight: 600; white-space: nowrap; }
+      code { font-size: 14px; background: #fffdf7; border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; }
+      footer { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+      a { color: #1f2430; text-underline-offset: 3px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>알록 — <span class="pen">Privacy Policy</span></h1>
+      <p class="meta">
+        Chrome extension &lt;알록&gt; (Allok) · effective 9 December 2026 ·
+        <a href="../">한국어</a>
+      </p>
+
+      <div class="card">
+        <strong>알록 collects no personal data.</strong> It makes no outgoing network requests, ships
+        no analytics and no ads, and never downloads or runs remote code. The keywords and settings
+        you type stay inside your browser.
+      </div>
+
+      <h2>What is stored</h2>
+      <p>Only the settings you enter yourself:</p>
+      <ul>
+        <li>Your keyword list, and for each keyword its color, on/off state and the whole word, case sensitive and regular expression choices</li>
+        <li>Where the extension runs (all sites, a block list, or an allow list) and the addresses in those lists</li>
+        <li>Behavior settings: maximum matches per page, badge display, smooth scrolling</li>
+      </ul>
+      <p>
+        These values go into Chrome's extension storage (<code>chrome.storage.sync</code>). If you are
+        signed in to Chrome with sync enabled, Chrome copies the settings to your other devices on
+        the same account. That synchronisation is a Chrome feature operated by Google; 알록 has no
+        server of its own.
+      </p>
+
+      <h2>Page content</h2>
+      <p>
+        알록 reads the text of the page you are looking at to find the places your keywords match.
+        What it reads is used in memory at that moment and is never stored or sent anywhere. The
+        highlights are drawn with the CSS Custom Highlight API, so the page's own HTML is not
+        modified either. Text inside input fields and password fields is outside the scope of that
+        mechanism.
+      </p>
+
+      <h2>Why each permission is needed</h2>
+      <table>
+        <tbody>
+          <tr>
+            <th><code>storage</code></th>
+            <td>To save the keywords and settings listed above and read them back.</td>
+          </tr>
+          <tr>
+            <th><code>activeTab</code></th>
+            <td>
+              So the toolbar popup can ask the tab you are currently viewing for its match count and
+              send commands such as "go to the next match".
+            </td>
+          </tr>
+          <tr>
+            <th><code>contextMenus</code></th>
+            <td>To add the right-click menu item that turns selected text into a keyword.</td>
+          </tr>
+          <tr>
+            <th>Access to all sites</th>
+            <td>
+              Finding your keywords on any page requires code to run on that page, which is why
+              Chrome warns about "read and change your data on all sites" at install time. 알록 uses
+              that access only to read text and paint highlights; it does not gather or transmit what
+              it reads. The block list and allow list in the options page let you stop it running on
+              particular sites entirely.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>Sharing with third parties</h2>
+      <p>
+        None. 알록 collects no data, so there is nothing to sell or hand over. Data is not used or
+        transferred for purposes unrelated to the extension's single purpose, and never for
+        creditworthiness or lending decisions.
+      </p>
+
+      <h2>How to delete it</h2>
+      <p>
+        Removing keywords and lists in the options page deletes them from storage. Uninstalling the
+        extension makes Chrome delete its extension storage with it. If sync is on, they disappear
+        from your other devices on the same account too.
+      </p>
+
+      <h2>Changes</h2>
+      <p>
+        If this policy changes, this page is updated and the effective date at the top moves with it.
+        If a change ever introduces data collection, it will be stated in the extension's update
+        notes first.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        Open an issue —
+        <a href="https://github.com/ddiiwoong/allok/issues">github.com/ddiiwoong/allok/issues</a>
+      </p>
+
+      <footer>알록 (Allok) — highlights the words you choose on every page you visit.</footer>
+    </div>
+  </body>
+</html>

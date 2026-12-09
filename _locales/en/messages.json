@@ -1,0 +1,22 @@
+{
+  "extName": {
+    "message": "알록",
+    "description": "Deliberately NOT translated. The product name is Korean in every locale; 'Allok' is only the Latin spelling used in URLs and file names."
+  },
+  "extDesc": {
+    "message": "Highlights the words you choose on every page you visit. Seven colors, whole word, regex, per-site off. Never edits the page HTML.",
+    "description": "Store summary and the line shown in the extensions list. 132 character limit."
+  },
+  "cmdToggle": {
+    "message": "Turn highlighting on or off",
+    "description": "Shortcut description (chrome://extensions/shortcuts)"
+  },
+  "cmdNext": {
+    "message": "Go to next match",
+    "description": "Shortcut description"
+  },
+  "cmdPrev": {
+    "message": "Go to previous match",
+    "description": "Shortcut description"
+  }
+}

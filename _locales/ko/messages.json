@@ -1,0 +1,22 @@
+{
+  "extName": {
+    "message": "알록",
+    "description": "확장 이름. 어느 지역에서나 한글 그대로 둔다 — 제품명은 한글이 기본이다."
+  },
+  "extDesc": {
+    "message": "정해 둔 낱말을 모든 페이지에서 찾아 색칠합니다. 색 일곱 가지 · 단어 단위 · 정규식 · 사이트별 끄기. 페이지의 HTML 을 건드리지 않습니다.",
+    "description": "스토어 요약과 확장 목록에 보이는 설명. 132자 제한."
+  },
+  "cmdToggle": {
+    "message": "하이라이트 켜기/끄기",
+    "description": "단축키 설명 (chrome://extensions/shortcuts)"
+  },
+  "cmdNext": {
+    "message": "다음 매치로 이동",
+    "description": "단축키 설명"
+  },
+  "cmdPrev": {
+    "message": "이전 매치로 이동",
+    "description": "단축키 설명"
+  }
+}

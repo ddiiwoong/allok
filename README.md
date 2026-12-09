@@ -42,6 +42,7 @@ src/content/highlight.css  ::highlight() 규칙. palette.js 의 bg/fg 와 값이
 src/popup/                 툴바 팝업(키워드 추가·삭제, 매치 이동, 사이트 끄기)
 src/options/               설정 페이지(사이트 모드, 목록, 내보내기·가져오기)
 src/background/            서비스 워커(컨텍스트 메뉴, 단축키, 배지)
+_locales/ko · en           이름과 설명, 단축키 설명. 이름(extName)은 두 지역 모두 '알록'
 tools/make-icons.swift     아이콘 PNG 4장 생성(CoreGraphics, macOS)
 ```
 

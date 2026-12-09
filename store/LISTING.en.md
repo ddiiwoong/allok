@@ -5,26 +5,19 @@ listing. Nothing here changes the extension's name: the item is called **알록*
 because the product name is Korean by design. "Allok" is only the Latin spelling used in URLs,
 repository and file names.
 
-## Before this can be used
+## How this locale is enabled
 
-A second listing locale is only offered when the uploaded package ships that locale. From the
-[listing docs](https://developer.chrome.com/docs/webstore/cws-dashboard-listing): each locale in the
-dashboard corresponds to a `_locales/LOCALE_CODE` directory inside the extension. `allok-1.0.0.zip`
-has no `_locales/`, so the dashboard currently offers Korean only and this file is copy waiting for
-that.
+A second listing locale is only offered when the uploaded package ships that locale: each locale in
+the dashboard corresponds to a `_locales/LOCALE_CODE` directory inside the extension
+([listing docs](https://developer.chrome.com/docs/webstore/cws-dashboard-listing)).
 
-The smallest change that unlocks it, without turning the UI English:
+That is in place now. The package carries `_locales/ko` and `_locales/en`, the manifest declares
+`"default_locale": "ko"` and reads its name and description from message keys, so the dashboard shows
+an English locale and the copy below goes there.
 
-1. `manifest.json` — add `"default_locale": "ko"`, and set
-   `"name": "__MSG_extName__"`, `"description": "__MSG_extDesc__"`
-2. `_locales/ko/messages.json` — `extName` = `알록`, `extDesc` = the Korean summary
-3. `_locales/en/messages.json` — `extName` = `알록` (**unchanged on purpose**), `extDesc` = the
-   summary below
-4. Rebuild the zip and re-verify it
-
-Leaving `extName` as `알록` in the English locale is what keeps the name Korean everywhere while the
-description follows the reader's language. Doing this touches the package that is already prepared
-and verified for submission, so it is a deliberate step, not a side effect.
+`extName` is `알록` in **both** locales on purpose. That keeps the product name Korean everywhere
+while the description follows the reader's language. Only `extDesc` and the three shortcut
+descriptions are translated; the extension's own UI is still Korean.
 
 ## Product details
 
@@ -125,5 +118,9 @@ Remote code: **No.** All code ships inside the package.
 https://ddiiwoong.github.io/allok-privacy/
 ```
 
-The published page is Korean. If the item is ever listed in English, the policy should be offered in
-English too — the source is `store/privacy.html` and `bash store/publish-privacy.sh` publishes it.
+An English copy of the policy is published at
+<https://ddiiwoong.github.io/allok-privacy/en/>, and the two pages link to each other. The store
+takes one policy URL per item, so the Korean page stays the one in the dashboard field.
+
+Sources are `store/privacy.html` and `store/privacy.en.html`; `bash store/publish-privacy.sh`
+publishes both. Never edit the published copies.

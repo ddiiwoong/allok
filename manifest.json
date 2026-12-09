@@ -1,8 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "알록",
+  "default_locale": "ko",
+  "name": "__MSG_extName__",
   "version": "1.0.0",
-  "description": "원하는 키워드를 모든 웹페이지에서 자동으로 색칠하고, 매치 사이를 오갑니다. 색 7종 · 정규식 · 사이트별 끄기 지원.",
+  "description": "__MSG_extDesc__",
   "minimum_chrome_version": "105",
   "permissions": ["storage", "activeTab", "contextMenus"],
   "icons": {
@@ -12,7 +13,7 @@
     "128": "icons/icon128.png"
   },
   "action": {
-    "default_title": "알록",
+    "default_title": "__MSG_extName__",
     "default_popup": "src/popup/popup.html",
     "default_icon": {
       "16": "icons/icon16.png",
@@ -37,15 +38,15 @@
   "commands": {
     "toggle-enabled": {
       "suggested_key": { "default": "Alt+Shift+H" },
-      "description": "하이라이트 켜기/끄기"
+      "description": "__MSG_cmdToggle__"
     },
     "next-match": {
       "suggested_key": { "default": "Alt+Shift+K" },
-      "description": "다음 매치로 이동"
+      "description": "__MSG_cmdNext__"
     },
     "prev-match": {
       "suggested_key": { "default": "Alt+Shift+J" },
-      "description": "이전 매치로 이동"
+      "description": "__MSG_cmdPrev__"
     }
   }
 }

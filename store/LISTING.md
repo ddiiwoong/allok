@@ -98,8 +98,10 @@ HTML 을 전혀 건드리지 않습니다. 한 단락에서 네 곳을 색칠해
 한국어
 ```
 
-영어 목록을 따로 두려면 패키지에 `_locales/en` 이 있어야 한다. 지금은 없으므로 등록 정보는
-한국어 하나다. `store/LISTING.en.md` 에 쓸 준비는 해 뒀다.
+패키지에 `_locales/ko` 와 `_locales/en` 이 들어 있으므로 대시보드에서 **English 목록도 열린다**.
+영어 문구는 `store/LISTING.en.md`. 지역 드롭다운에서 English 를 고르고 그 문서의 글을 넣는다.
+
+확장 이름은 두 지역 모두 `알록` 이다(`_locales/*/messages.json` 의 `extName`). 설명만 번역한다.
 
 ## 개인정보 보호 탭
 
@@ -174,3 +176,7 @@ https://ddiiwoong.github.io/allok-privacy/
   숫자가 아니라 같은 규칙으로 실제 `highlighter.js` 를 돌려 측정한 값이다
 - 다섯째 장의 "자식 노드 1개 · 끼워 넣은 요소 0개"도 색칠한 뒤 그 단락의 `innerHTML` 을 읽어
   확인한 값이다
+- **실제 Chrome 158 에 확장을 올려 확인했다**(CDP `Extensions.loadUnpacked`). 매니페스트 이름이
+  `_locales` 에서 `알록` 으로 풀리고, 콘텐츠 스크립트가 같은 규칙으로 매치 18개(4·4·3·4·3)를 찾고,
+  툴바 배지에 `18` 이 찍히고, 단락은 자식 노드 1개·`mark` 태그 0개로 남고, 매치 이동이
+  앞뒤로 동작한다. Chrome 137 부터 `--load-extension` 은 무시되므로 CDP 로 올려야 한다
