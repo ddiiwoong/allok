@@ -43,6 +43,7 @@ src/popup/                 툴바 팝업(키워드 추가·삭제, 매치 이동
 src/options/               설정 페이지(사이트 모드, 목록, 내보내기·가져오기)
 src/background/            서비스 워커(컨텍스트 메뉴, 단축키, 배지)
 _locales/ko · en           이름과 설명, 단축키 설명. 이름(extName)은 두 지역 모두 '알록'
+tests/                     시험. 확장 꾸러미에는 들어가지 않는다
 tools/make-icons.swift     아이콘 PNG 4장 생성(CoreGraphics, macOS)
 ```
 
@@ -55,6 +56,24 @@ tools/make-icons.swift     아이콘 PNG 4장 생성(CoreGraphics, macOS)
 ```
 swift tools/make-icons.swift
 ```
+
+## 시험
+
+```
+npm test        # 또는 node --test tests/
+```
+
+의존성이 없다. Node 내장 `node:test` 로 돌고, `tests/harness.mjs` 가 `src/lib/palette.js` 와
+`src/lib/store.js` 를 **저장소의 실제 파일 그대로** vm 컨텍스트에 올린다(사본을 두지 않는다).
+`chrome.storage` 는 항목당 한도를 재현하는 모의 저장소로 대신한다.
+
+- `tests/rules.test.mjs` — 정규화, 패턴 컴파일(한글 단어 단위 포함), 사이트 판정
+- `tests/storage-fallback.test.mjs` — 동기화 한도를 넘었을 때의 저장 대체 경로
+- `tests/sources.test.mjs` — 파일 사이의 약속(팔레트 ↔ `highlight.css`, 매니페스트 ↔ `_locales`,
+  전역에 올라오지 않는 이름 사용)
+
+`storage-fallback.test.mjs` 의 마지막 시험은 대체 경로를 없앤 변종을 올려 **값이 실제로
+사라지는 것**을 확인한다. 그 시험이 빨갛게 되지 않으면 나머지 시험이 헛도는 것이다.
 
 ## 스토어 제출
 

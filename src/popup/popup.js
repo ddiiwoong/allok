@@ -95,6 +95,7 @@ function renderRules() {
       rule.enabled = !rule.enabled;
       rules = await hlSaveRules(rules);
       renderRules();
+      syncNotice();
       refreshCounts();
     });
     li.appendChild(toggle);
@@ -108,6 +109,7 @@ function renderRules() {
     remove.addEventListener('click', async () => {
       rules = await hlSaveRules(rules.filter((r) => r.id !== rule.id));
       renderRules();
+      syncNotice();
       refreshCounts();
     });
     li.appendChild(remove);
@@ -145,6 +147,19 @@ function note(message) {
   const n = el('notice');
   n.textContent = message;
   n.hidden = !message;
+}
+
+const HL_SYNC_NOTE = '동기화 한도를 넘어 이 기기에만 저장됩니다. 키워드를 줄이면 다시 동기화됩니다.';
+
+/**
+ * 기기 저장 모드로 떨어졌는지 보고 안내를 켜거나 끈다.
+ * 키워드를 지워 한도 아래로 내려가면 저장이 sync 로 돌아가므로 안내도 사라져야 한다.
+ * 더 급한 알림(브라우저 미지원 등)이 떠 있으면 건드리지 않는다.
+ */
+async function syncNotice() {
+  const current = el('notice').textContent;
+  if (current && current !== HL_SYNC_NOTE) return;
+  note((await hlIsLocalOnly()) ? HL_SYNC_NOTE : '');
 }
 
 function renderSettings() {
@@ -202,6 +217,7 @@ el('add-form').addEventListener('submit', async (event) => {
   rules = await hlSaveRules(rules);
   input.value = '';
   renderRules();
+  syncNotice();
   // 저장 후 콘텐츠 스크립트가 다시 계산할 틈을 준다.
   setTimeout(refreshCounts, 350);
 });
@@ -252,5 +268,6 @@ el('open-options').addEventListener('click', () => {
   renderSettings();
   renderRules();
   await refreshCounts();
+  await syncNotice();
   el('keyword').focus();
 })();

@@ -148,6 +148,7 @@ async function saveRulesNow() {
   }
   const dropped = rules.length - keep.length;
   status('rules-status', `저장됨 · ${saved.length}개${dropped ? ` (빈 줄 ${dropped}개 제외)` : ''}`);
+  syncBanner();
 }
 
 function saveRulesSoon() {
@@ -181,6 +182,24 @@ function renderSettings() {
 async function patch(update) {
   settings = await hlSaveSettings(update);
   status('rules-status', '저장됨');
+  syncBanner();
+}
+
+/**
+ * 동기화 한도를 넘어 기기 저장으로 떨어졌는지 보고 띠를 켜거나 끈다.
+ * 키워드를 줄여 한도 아래로 내려가면 저장이 sync 로 돌아가므로 띠도 사라져야 한다.
+ */
+async function syncBanner() {
+  const bar = el('sync-banner');
+  if (await hlIsLocalOnly()) {
+    bar.textContent =
+      '키워드가 많아 기기 간 동기화 한도(항목당 8KB)를 넘었습니다. 지금은 이 기기에만 저장됩니다. ' +
+      '키워드를 줄이면 다시 동기화됩니다.';
+    bar.hidden = false;
+  } else {
+    bar.textContent = '';
+    bar.hidden = true;
+  }
 }
 
 for (const radio of document.querySelectorAll('input[name="site-mode"]')) {
@@ -267,4 +286,5 @@ el('import-file').addEventListener('change', async (event) => {
   settings = state.settings;
   renderRules();
   renderSettings();
+  await syncBanner();
 })();

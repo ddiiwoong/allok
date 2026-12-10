@@ -346,8 +346,11 @@
     return;
   }
 
+  // 두 영역을 다 듣는다. 한도를 넘으면 저장이 sync 에서 local 로 떨어지므로
+  // 한쪽만 들으면 그 뒤의 변경이 페이지에 반영되지 않는다. 어느 쪽이 진짜인지는
+  // reloadState 안의 hlLoadState 가 가린다.
   chrome.storage.onChanged.addListener((changes, area) => {
-    if (area !== HL_STORE_AREA) return;
+    if (area !== HL_SYNC_AREA && area !== HL_LOCAL_AREA) return;
     if (changes.rules || changes.settings) reloadState();
   });
 

@@ -116,6 +116,19 @@ button:hover { border-color: var(--accent); color: var(--accent); }
 
 .status { color: var(--muted); font-size: 12px; }
 
+/* 동기화 한도를 넘어 기기 저장으로 떨어졌을 때의 안내 */
+.banner {
+  margin: 0 0 16px;
+  padding: 11px 14px;
+  border: 1px solid #f0c36d;
+  border-left-width: 4px;
+  border-radius: 6px;
+  background: #fff8e6;
+  color: #6b4c00;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
 .swatch-pick { display: inline-flex; align-items: center; gap: 6px; }
 
 .swatch-dot {
