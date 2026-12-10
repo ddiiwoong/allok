@@ -34,8 +34,8 @@ function renderSwatches() {
     b.type = 'button';
     b.className = 'swatch';
     b.style.backgroundColor = color.bg;
-    b.title = color.name;
-    b.setAttribute('aria-label', color.name);
+    b.title = hlMsg(color.nameKey);
+    b.setAttribute('aria-label', hlMsg(color.nameKey));
     b.setAttribute('aria-pressed', String(color.id === pickedColor));
     b.addEventListener('click', () => {
       pickedColor = color.id;
@@ -64,7 +64,7 @@ function renderRules() {
     text.type = 'button';
     text.className = 'text';
     text.textContent = rule.text;
-    text.title = '이 키워드의 다음 매치로 이동';
+    text.title = hlMsg('ruleGotoTitle');
     text.addEventListener('click', async () => {
       const res = await askTab({ type: 'HL_GOTO_RULE', ruleId: rule.id });
       if (res) showCount(res.total, res.cursor);
@@ -74,7 +74,7 @@ function renderRules() {
     if (rule.regex || rule.wholeWord || rule.caseSensitive) {
       const flag = document.createElement('span');
       flag.className = 'flag';
-      flag.textContent = [rule.regex ? '.*' : '', rule.wholeWord ? '단어' : '', rule.caseSensitive ? 'Aa' : '']
+      flag.textContent = [rule.regex ? '.*' : '', rule.wholeWord ? hlMsg('flagWord') : '', rule.caseSensitive ? 'Aa' : '']
         .filter(Boolean)
         .join(' ');
       li.appendChild(flag);
@@ -89,8 +89,11 @@ function renderRules() {
     toggle.type = 'button';
     toggle.className = 'icon';
     toggle.textContent = rule.enabled ? '◉' : '○';
-    toggle.title = rule.enabled ? '끄기' : '켜기';
-    toggle.setAttribute('aria-label', rule.enabled ? `${rule.text} 끄기` : `${rule.text} 켜기`);
+    toggle.title = hlMsg(rule.enabled ? 'ruleTurnOff' : 'ruleTurnOn');
+    toggle.setAttribute(
+      'aria-label',
+      hlMsg(rule.enabled ? 'ruleTurnOffAria' : 'ruleTurnOnAria', [rule.text]),
+    );
     toggle.addEventListener('click', async () => {
       rule.enabled = !rule.enabled;
       rules = await hlSaveRules(rules);
@@ -104,8 +107,8 @@ function renderRules() {
     remove.type = 'button';
     remove.className = 'icon';
     remove.textContent = '✕';
-    remove.title = '삭제';
-    remove.setAttribute('aria-label', `${rule.text} 삭제`);
+    remove.title = hlMsg('actionDelete');
+    remove.setAttribute('aria-label', hlMsg('ruleDeleteAria', [rule.text]));
     remove.addEventListener('click', async () => {
       rules = await hlSaveRules(rules.filter((r) => r.id !== rule.id));
       renderRules();
@@ -119,24 +122,26 @@ function renderRules() {
 }
 
 function showCount(total, cursor) {
-  const where = cursor >= 0 && total > 0 ? ` · ${cursor + 1}번째` : '';
-  el('count').textContent = `매치 ${total}개${where}`;
+  el('count').textContent =
+    cursor >= 0 && total > 0
+      ? hlMsg('countPosition', [String(total), String(cursor + 1)])
+      : hlMsg('countMatches', [String(total)]);
 }
 
 async function refreshCounts() {
   const state = await askTab({ type: 'HL_STATE' });
   if (!state) {
     counts = {};
-    el('count').textContent = '이 페이지에서는 동작하지 않습니다';
+    el('count').textContent = hlMsg('noticeInactive');
     renderRules();
     return;
   }
   counts = state.counts || {};
   showCount(state.total, state.cursor);
   if (!state.supported) {
-    note('이 Chrome 버전은 지원되지 않습니다 (105 이상 필요).');
+    note(hlMsg('noticeUnsupported'));
   } else if (!state.activeHere) {
-    note(settings.enabled ? '이 사이트에서는 꺼져 있습니다.' : '전체가 꺼져 있습니다.');
+    note(hlMsg(settings.enabled ? 'noticeSiteOff' : 'noticeAllOff'));
   } else {
     note('');
   }
@@ -149,22 +154,21 @@ function note(message) {
   n.hidden = !message;
 }
 
-const HL_SYNC_NOTE = '동기화 한도를 넘어 이 기기에만 저장됩니다. 키워드를 줄이면 다시 동기화됩니다.';
-
 /**
  * 기기 저장 모드로 떨어졌는지 보고 안내를 켜거나 끈다.
  * 키워드를 지워 한도 아래로 내려가면 저장이 sync 로 돌아가므로 안내도 사라져야 한다.
  * 더 급한 알림(브라우저 미지원 등)이 떠 있으면 건드리지 않는다.
  */
 async function syncNotice() {
+  const message = hlMsg('noticeLocalOnly');
   const current = el('notice').textContent;
-  if (current && current !== HL_SYNC_NOTE) return;
-  note((await hlIsLocalOnly()) ? HL_SYNC_NOTE : '');
+  if (current && current !== message) return;
+  note((await hlIsLocalOnly()) ? message : '');
 }
 
 function renderSettings() {
   el('master').checked = settings.enabled;
-  el('master-text').textContent = settings.enabled ? '켜짐' : '꺼짐';
+  el('master-text').textContent = hlMsg(settings.enabled ? 'stateOn' : 'stateOff');
 
   const host = hlHostOf(tab?.url || '');
   const label = el('site-label');
@@ -172,19 +176,19 @@ function renderSettings() {
   const wrap = label.closest('.site');
   if (!host) {
     box.disabled = true;
-    label.textContent = '사이트 없음';
-    if (wrap) wrap.title = '이 페이지에는 적용되지 않습니다';
+    label.textContent = hlMsg('siteNone');
+    if (wrap) wrap.title = hlMsg('siteNoneTitle');
     return;
   }
   // 호스트 이름은 길이 제한이 없어서(긴 서브도메인·국가 코드) 340px 팝업의 하단
   // 한 줄을 밀어낸다. 보이는 글자는 고정하고 어느 사이트인지는 툴팁으로 알린다.
-  label.textContent = '이 사이트 끄기';
-  if (wrap) wrap.title = `${host} 에서 끄기`;
+  label.textContent = hlMsg('siteOffLabel');
+  if (wrap) wrap.title = hlMsg('siteOffHostTitle', [host]);
   // 사이트별 끄기는 blocklist 모드에서만 뜻이 있다. allowlist 모드면 설정 페이지로.
   if (settings.siteMode === 'allowlist') {
     box.disabled = true;
-    label.textContent = '허용 목록 모드';
-    if (wrap) wrap.title = `${host} · 허용 목록 모드에서는 설정 페이지에서 바꿉니다`;
+    label.textContent = hlMsg('siteAllowlistMode');
+    if (wrap) wrap.title = hlMsg('siteAllowlistModeTitle', [host]);
     return;
   }
   box.disabled = false;
@@ -255,6 +259,7 @@ el('open-options').addEventListener('click', () => {
 // ---------------------------------------------------------------------- 시작
 
 (async function init() {
+  hlApplyI18n(); // 정적 문구를 먼저 채운다
   [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   const state = await hlLoadState();
   rules = state.rules;

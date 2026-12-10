@@ -34,7 +34,7 @@ function makeRow(rule) {
   const onBox = document.createElement('input');
   onBox.type = 'checkbox';
   onBox.checked = rule.enabled;
-  onBox.setAttribute('aria-label', `${rule.text || '새 키워드'} 사용`);
+  onBox.setAttribute('aria-label', hlMsg('rowOnAria', [rule.text || hlMsg('newKeyword')]));
   onBox.addEventListener('change', () => {
     rule.enabled = onBox.checked;
     saveRulesNow();
@@ -47,14 +47,14 @@ function makeRow(rule) {
   const text = document.createElement('input');
   text.type = 'text';
   text.value = rule.text;
-  text.placeholder = '키워드 또는 정규식';
+  text.placeholder = hlMsg('rowTextPlaceholder');
   text.spellcheck = false;
-  text.setAttribute('aria-label', '키워드');
+  text.setAttribute('aria-label', hlMsg('colKeyword'));
   text.addEventListener('input', () => {
     rule.text = text.value;
     const ok = !rule.text.trim() || !!hlCompileRule(rule);
     text.classList.toggle('invalid', !ok);
-    text.title = ok ? '' : '정규식을 해석할 수 없습니다';
+    text.title = ok ? '' : hlMsg('regexInvalid');
     saveRulesSoon();
   });
   textCell.appendChild(text);
@@ -69,11 +69,11 @@ function makeRow(rule) {
   dot.className = 'swatch-dot';
   dot.style.backgroundColor = hlColor(rule.color).bg;
   const select = document.createElement('select');
-  select.setAttribute('aria-label', '색');
+  select.setAttribute('aria-label', hlMsg('colColor'));
   for (const color of HL_PALETTE) {
     const option = document.createElement('option');
     option.value = color.id;
-    option.textContent = color.name;
+    option.textContent = hlMsg(color.nameKey);
     option.selected = color.id === rule.color;
     select.appendChild(option);
   }
@@ -87,13 +87,17 @@ function makeRow(rule) {
   tr.appendChild(colorCell);
 
   // 플래그 셋
-  for (const [key, label] of [['wholeWord', '단어 단위'], ['caseSensitive', '대소문자 구분'], ['regex', '정규식']]) {
+  for (const [key, labelKey] of [
+    ['wholeWord', 'optWholeWord'],
+    ['caseSensitive', 'optCaseSensitive'],
+    ['regex', 'optRegex'],
+  ]) {
     const cell = document.createElement('td');
     cell.className = 'c-flag';
     const box = document.createElement('input');
     box.type = 'checkbox';
     box.checked = rule[key] === true;
-    box.setAttribute('aria-label', label);
+    box.setAttribute('aria-label', hlMsg(labelKey));
     box.addEventListener('change', () => {
       rule[key] = box.checked;
       if (key === 'regex') {
@@ -113,8 +117,8 @@ function makeRow(rule) {
   del.type = 'button';
   del.className = 'del';
   del.textContent = '✕';
-  del.title = '삭제';
-  del.setAttribute('aria-label', `${rule.text || '새 키워드'} 삭제`);
+  del.title = hlMsg('actionDelete');
+  del.setAttribute('aria-label', hlMsg('ruleDeleteAria', [rule.text || hlMsg('newKeyword')]));
   del.addEventListener('click', () => {
     rules = rules.filter((r) => r.id !== rule.id);
     tr.remove();
@@ -147,7 +151,12 @@ async function saveRulesNow() {
     if (target) Object.assign(target, saved[i]);
   }
   const dropped = rules.length - keep.length;
-  status('rules-status', `저장됨 · ${saved.length}개${dropped ? ` (빈 줄 ${dropped}개 제외)` : ''}`);
+  status(
+    'rules-status',
+    dropped
+      ? hlMsg('savedCountDropped', [String(saved.length), String(dropped)])
+      : hlMsg('savedCount', [String(saved.length)]),
+  );
   syncBanner();
 }
 
@@ -181,7 +190,7 @@ function renderSettings() {
 
 async function patch(update) {
   settings = await hlSaveSettings(update);
-  status('rules-status', '저장됨');
+  status('rules-status', hlMsg('saved'));
   syncBanner();
 }
 
@@ -192,9 +201,7 @@ async function patch(update) {
 async function syncBanner() {
   const bar = el('sync-banner');
   if (await hlIsLocalOnly()) {
-    bar.textContent =
-      '키워드가 많아 기기 간 동기화 한도(항목당 8KB)를 넘었습니다. 지금은 이 기기에만 저장됩니다. ' +
-      '키워드를 줄이면 다시 동기화됩니다.';
+    bar.textContent = hlMsg('bannerLocalOnly');
     bar.hidden = false;
   } else {
     bar.textContent = '';
@@ -241,7 +248,7 @@ el('export').addEventListener('click', async () => {
   a.download = `keyword-highlighter-${new Date().toISOString().slice(0, 10)}.json`;
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
-  status('backup-status', '내보냈습니다');
+  status('backup-status', hlMsg('exported'));
 });
 
 el('import-btn').addEventListener('click', () => el('import-file').click());
@@ -253,7 +260,7 @@ el('import-file').addEventListener('change', async (event) => {
   try {
     const parsed = JSON.parse(await file.text());
     const incoming = Array.isArray(parsed) ? parsed : parsed.rules;
-    if (!Array.isArray(incoming)) throw new Error('rules 배열이 없습니다');
+    if (!Array.isArray(incoming)) throw new Error(hlMsg('importNoRules'));
 
     // 같은 키워드는 덮어쓰지 않고 건너뛴다 — 가져오기로 기존 설정이 사라지면 안 된다.
     const seen = new Set(rules.map((r) => `${r.regex ? 're:' : ''}${r.text.toLowerCase()}`));
@@ -272,15 +279,16 @@ el('import-file').addEventListener('change', async (event) => {
     await saveRulesNow();
     renderRules();
     renderSettings();
-    status('backup-status', `키워드 ${added}개 추가`);
+    status('backup-status', hlMsg('importAdded', [String(added)]));
   } catch (error) {
-    status('backup-status', `가져오기 실패: ${error.message}`);
+    status('backup-status', hlMsg('importFailed', [error.message]));
   }
 });
 
 // ---------------------------------------------------------------------- 시작
 
 (async function init() {
+  hlApplyI18n(); // 정적 문구를 먼저 채운다
   const state = await hlLoadState();
   rules = state.rules;
   settings = state.settings;

@@ -63,7 +63,11 @@ th, td {
 th { color: var(--muted); font-size: 12px; font-weight: 600; }
 
 .c-on, .c-flag, .c-del { width: 72px; text-align: center; }
-.c-color { width: 110px; }
+/* 색 이름은 지역마다 길이가 다르다(노랑 vs Yellow, 주황 vs Orange).
+   고정 폭으로 두면 긴 쪽이 잘리므로 내용에 맞춰 늘어나게 둔다. */
+.c-color { width: 1%; white-space: nowrap; }
+
+.swatch-pick select { width: auto; min-width: 5.5em; }
 td.c-on, td.c-flag, td.c-del { text-align: center; }
 
 input[type="text"], textarea, input[type="number"], select {

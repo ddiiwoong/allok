@@ -16,8 +16,10 @@ That is in place now. The package carries `_locales/ko` and `_locales/en`, the m
 an English locale and the copy below goes there.
 
 `extName` is `알록` in **both** locales on purpose. That keeps the product name Korean everywhere
-while the description follows the reader's language. Only `extDesc` and the three shortcut
-descriptions are translated; the extension's own UI is still Korean.
+while everything else follows the reader's language.
+
+The extension's own UI is translated too: the popup and the options page read every string from
+`_locales`, so a browser set to English shows an English UI. Only the name stays Korean.
 
 ## Product details
 

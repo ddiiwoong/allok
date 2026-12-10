@@ -14,15 +14,18 @@ const HL_ACTIVE = 'kwhl-active';
 /**
  * 색 7종. bg/fg 값은 src/content/highlight.css 의 ::highlight() 규칙과
  * 반드시 같아야 한다(한쪽만 바꾸면 미리보기와 실제 색이 달라진다).
+ *
+ * nameKey 는 _locales 의 메시지 키다. 화면에 보일 때 hlMsg(nameKey) 로 푼다 —
+ * 콘텐츠 스크립트에는 i18n 이 올라가지 않으므로 여기서 미리 풀지 않는다.
  */
 const HL_PALETTE = [
-  { id: 'yellow', name: '노랑', bg: '#ffe066', fg: '#1f2937' },
-  { id: 'green', name: '초록', bg: '#8ce99a', fg: '#14281a' },
-  { id: 'blue', name: '파랑', bg: '#74c0fc', fg: '#0b2545' },
-  { id: 'pink', name: '분홍', bg: '#faa2c1', fg: '#3d0a1f' },
-  { id: 'orange', name: '주황', bg: '#ffc078', fg: '#3b2300' },
-  { id: 'purple', name: '보라', bg: '#d0bfff', fg: '#241046' },
-  { id: 'cyan', name: '청록', bg: '#66d9e8', fg: '#07303a' },
+  { id: 'yellow', nameKey: 'colorYellow', bg: '#ffe066', fg: '#1f2937' },
+  { id: 'green', nameKey: 'colorGreen', bg: '#8ce99a', fg: '#14281a' },
+  { id: 'blue', nameKey: 'colorBlue', bg: '#74c0fc', fg: '#0b2545' },
+  { id: 'pink', nameKey: 'colorPink', bg: '#faa2c1', fg: '#3d0a1f' },
+  { id: 'orange', nameKey: 'colorOrange', bg: '#ffc078', fg: '#3b2300' },
+  { id: 'purple', nameKey: 'colorPurple', bg: '#d0bfff', fg: '#241046' },
+  { id: 'cyan', nameKey: 'colorCyan', bg: '#66d9e8', fg: '#07303a' },
 ];
 
 const HL_DEFAULT_COLOR = HL_PALETTE[0].id;

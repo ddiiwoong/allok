@@ -1,87 +1,86 @@
 <!DOCTYPE html>
+<!-- lang 은 hlApplyI18n 이 브라우저 지역으로 바꾼다. -->
 <html lang="ko">
   <head>
     <meta charset="utf-8" />
-    <title>알록 설정</title>
+    <title data-i18n="optionsTitle">알록</title>
     <link rel="stylesheet" href="options.css" />
   </head>
   <body>
     <main>
-      <h1>알록</h1>
+      <h1 data-i18n="extName">알록</h1>
 
       <p class="banner" id="sync-banner" role="status" hidden></p>
 
       <section>
-        <h2>키워드</h2>
-        <p class="hint">
-          정규식을 켜면 입력한 글자가 그대로 패턴이 됩니다. 단어 단위는 유니코드 기준이라
-          한글에도 적용됩니다.
-        </p>
+        <h2 data-i18n="secKeywords"></h2>
+        <p class="hint" data-i18n="keywordsHint"></p>
         <table id="rules-table">
           <thead>
             <tr>
-              <th scope="col" class="c-on">사용</th>
-              <th scope="col">키워드</th>
-              <th scope="col" class="c-color">색</th>
-              <th scope="col" class="c-flag">단어 단위</th>
-              <th scope="col" class="c-flag">대소문자</th>
-              <th scope="col" class="c-flag">정규식</th>
-              <th scope="col" class="c-del"><span class="sr-only">삭제</span></th>
+              <th scope="col" class="c-on" data-i18n="colOn"></th>
+              <th scope="col" data-i18n="colKeyword"></th>
+              <th scope="col" class="c-color" data-i18n="colColor"></th>
+              <th scope="col" class="c-flag" data-i18n="optWholeWord"></th>
+              <th scope="col" class="c-flag" data-i18n="colCase"></th>
+              <th scope="col" class="c-flag" data-i18n="optRegex"></th>
+              <th scope="col" class="c-del"><span class="sr-only" data-i18n="actionDelete"></span></th>
             </tr>
           </thead>
           <tbody id="rules-body"></tbody>
         </table>
         <div class="row-actions">
-          <button type="button" id="add-row">+ 키워드 추가</button>
+          <button type="button" id="add-row" data-i18n="addRow"></button>
           <span class="status" id="rules-status" role="status" aria-live="polite"></span>
         </div>
       </section>
 
       <section>
-        <h2>적용 범위</h2>
+        <h2 data-i18n="secScope"></h2>
         <div class="field">
-          <label><input type="radio" name="site-mode" value="all" /> 모든 사이트</label>
-          <label><input type="radio" name="site-mode" value="blocklist" /> 아래 목록만 제외</label>
-          <label><input type="radio" name="site-mode" value="allowlist" /> 아래 목록에서만</label>
+          <label><input type="radio" name="site-mode" value="all" /> <span data-i18n="scopeAll"></span></label>
+          <label><input type="radio" name="site-mode" value="blocklist" /> <span data-i18n="scopeBlocklist"></span></label>
+          <label><input type="radio" name="site-mode" value="allowlist" /> <span data-i18n="scopeAllowlist"></span></label>
         </div>
         <div class="field">
-          <label for="blocklist">제외 목록 (한 줄에 하나, 서브도메인 포함)</label>
+          <label for="blocklist" data-i18n="blocklistLabel"></label>
           <textarea id="blocklist" rows="4" spellcheck="false" placeholder="mail.google.com&#10;example.com"></textarea>
         </div>
         <div class="field">
-          <label for="allowlist">허용 목록 (한 줄에 하나)</label>
+          <label for="allowlist" data-i18n="allowlistLabel"></label>
           <textarea id="allowlist" rows="4" spellcheck="false" placeholder="news.ycombinator.com"></textarea>
         </div>
       </section>
 
       <section>
-        <h2>동작</h2>
+        <h2 data-i18n="secBehavior"></h2>
         <div class="field">
-          <label for="max-matches">페이지당 최대 매치 수</label>
+          <label for="max-matches" data-i18n="maxMatchesLabel"></label>
           <input type="number" id="max-matches" min="100" max="50000" step="100" />
-          <span class="hint">아주 긴 페이지가 멈추는 것을 막는 상한입니다.</span>
+          <span class="hint" data-i18n="maxMatchesHint"></span>
         </div>
         <div class="field">
-          <label><input type="checkbox" id="show-badge" /> 툴바 아이콘에 매치 개수 표시</label>
-          <label><input type="checkbox" id="smooth-scroll" /> 이동할 때 부드럽게 스크롤</label>
+          <label><input type="checkbox" id="show-badge" /> <span data-i18n="showBadgeLabel"></span></label>
+          <label><input type="checkbox" id="smooth-scroll" /> <span data-i18n="smoothScrollLabel"></span></label>
         </div>
         <div class="field">
-          <button type="button" id="open-shortcuts">단축키 변경…</button>
-          <span class="hint">기본값: Alt+Shift+H 켜고 끄기 · Alt+Shift+K 다음 · Alt+Shift+J 이전</span>
+          <button type="button" id="open-shortcuts" data-i18n="openShortcuts"></button>
+          <span class="hint" data-i18n="shortcutsHint"></span>
         </div>
       </section>
 
       <section>
-        <h2>백업</h2>
+        <h2 data-i18n="secBackup"></h2>
         <div class="field">
-          <button type="button" id="export">내보내기 (JSON)</button>
-          <button type="button" id="import-btn">가져오기…</button>
+          <button type="button" id="export" data-i18n="exportJson"></button>
+          <button type="button" id="import-btn" data-i18n="importBtn"></button>
           <input type="file" id="import-file" accept="application/json,.json" hidden />
           <span class="status" id="backup-status" role="status" aria-live="polite"></span>
         </div>
       </section>
     </main>
 
+    <script src="/src/lib/i18n.js"></script>
     <script src="/src/lib/palette.js"></script>
     <script src="/src/lib/store.js"></script>
     <script src="options.js"></script>

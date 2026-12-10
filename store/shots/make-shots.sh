@@ -36,16 +36,36 @@ cp "$SRC/lib/palette.js" "$SRC/lib/store.js" "$BUILD/popup/"
 cp "$SRC/popup/popup.js" "$SRC/popup/popup.css" "$BUILD/popup/"
 cp "$SRC/lib/palette.js" "$SRC/lib/store.js" "$BUILD/options/"
 cp "$SRC/options/options.js" "$SRC/options/options.css" "$BUILD/options/"
+cp "$SRC/lib/i18n.js" "$BUILD/page/"
+cp "$SRC/lib/i18n.js" "$BUILD/popup/"
+cp "$SRC/lib/i18n.js" "$BUILD/options/"
 for d in page popup options; do cp "$HERE/stub.js" "$BUILD/$d/"; done
 cp "$HERE/page.html" "$HERE/page2.html" "$BUILD/page/"
+
+# 화면 문구는 _locales 에서 온다. 고른 지역의 메시지를 stub 이 읽을 수 있게 올려 둔다.
+LOCALE="${LOCALE:-ko}"
+echo "== 지역: $LOCALE"
+python3 - "$ROOT/_locales/$LOCALE/messages.json" "$BUILD" <<'PY'
+import json, sys, pathlib
+src, build = sys.argv[1], pathlib.Path(sys.argv[2])
+data = json.load(open(src, encoding='utf-8'))
+locale = pathlib.Path(src).parent.name
+js = ('window.HL_SHOT_MESSAGES = ' + json.dumps(data, ensure_ascii=False) + ';\n'
+      + 'window.HL_SHOT_LOCALE = ' + json.dumps(locale) + ';\n')
+for d in ('page', 'popup', 'options'):
+    (build / d / 'messages.js').write_text(js, encoding='utf-8')
+print(f'메시지 {len(data)}개를 {src} 에서 올렸다')
+PY
 
 # 확장 안에서는 /src/lib/... 이 확장 뿌리이지만 file:// 에서는 아니다.
 # 경로만 바꾸고 stub.js 를 맨 앞에 끼운다. 자바스크립트 파일은 건드리지 않는다.
 rewrite() {
-  sed -e 's#/src/lib/palette.js#palette.js#' \
+  sed -e 's#/src/lib/i18n.js#i18n.js#' \
+      -e 's#/src/lib/palette.js#palette.js#' \
       -e 's#/src/lib/store.js#store.js#' \
-      -e 's#<script src="palette.js">#<script src="stub.js"></script>\n    <script src="palette.js">#' \
+      -e 's#<script src="i18n.js">#<script src="messages.js"></script>\n    <script src="stub.js"></script>\n    <script src="i18n.js">#' \
       "$1" > "$2"
+  grep -q 'src="stub.js"' "$2" || { echo "stub.js 를 끼우지 못했다: $2" >&2; exit 1; }
 }
 rewrite "$SRC/popup/popup.html" "$BUILD/popup/popup.html"
 rewrite "$SRC/options/options.html" "$BUILD/options/options.html"
@@ -57,6 +77,12 @@ echo "== 쪽마다 렌더"
 "$BUILD/snap" "file://$BUILD/page/page2.html"      "$BUILD/page2.png"    1040 1400
 "$BUILD/snap" "file://$BUILD/popup/popup.html"     "$BUILD/popup.png"     340 520
 "$BUILD/snap" "file://$BUILD/options/options.html" "$BUILD/options.png"   940 1600
+
+if [ "$LOCALE" != "ko" ]; then
+  echo "== 지역이 $LOCALE 이므로 무대 조립을 건너뛴다"
+  echo "   쪽 렌더만 $BUILD 에 남았다: page-full.png · popup.png · options.png"
+  exit 0
+fi
 
 echo "== 무대 조립"
 cp "$HERE"/stage.css "$BUILD/"

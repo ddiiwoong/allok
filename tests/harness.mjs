@@ -79,7 +79,8 @@ export function load({ sync = {}, local = {}, mutate = null } = {}) {
     chrome: { storage: { sync: syncArea, local: localArea } },
   };
   const ctx = createContext(sandbox);
-  for (const rel of ['src/lib/palette.js', 'src/lib/store.js']) {
+  // 확장에서 읽는 순서와 같다. i18n 이 먼저여야 palette·store 가 hlMsg 를 쓸 수 있다.
+  for (const rel of ['src/lib/i18n.js', 'src/lib/palette.js', 'src/lib/store.js']) {
     let source = readSource(rel);
     if (mutate && rel === 'src/lib/store.js') {
       const changed = mutate(source);

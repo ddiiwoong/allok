@@ -257,11 +257,12 @@ h1 {
   border-top: 1px solid var(--line);
 }
 
-/* 좁은 팝업에서 "매치 18개 · 3번째"가 글자 단위로 쪼개지지 않게 한다.
-   줄이 모자라면 .foot 의 flex-wrap 이 이 블록을 통째로 아래로 내린다. */
+/* 좁은 팝업에서 매치 수가 글자 단위로 쪼개지지 않게 한다.
+   min-width 를 0 으로 두면 안 된다 — 내용보다 작게 줄어들어 줄바꿈 대신 잘린다.
+   영어 문구는 한국어보다 길어서 그 차이가 바로 보인다.
+   자리가 모자라면 .foot 의 flex-wrap 이 이 블록을 통째로 아래 줄로 내린다. */
 .count {
-  flex: 1;
-  min-width: 0;
+  flex: 1 0 auto;
   white-space: nowrap;
   color: var(--muted);
   font-size: 12px;

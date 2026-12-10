@@ -102,6 +102,22 @@ window.HL_SHOT_TAB = {
       sendMessage: async (_id, msg) => (listeners.length ? window.__hlMessage(msg) : canned(msg)),
       create() {},
     },
-    i18n: { getMessage: () => '' },
+    i18n: {
+      /**
+       * 화면 문구는 make-shots.sh 가 올려 둔 _locales 의 실제 메시지에서 온다.
+       * $1 치환은 chrome.i18n 과 같은 모양으로 흉내 낸다.
+       */
+      getMessage(key, subs) {
+        const entry = (window.HL_SHOT_MESSAGES || {})[key];
+        if (!entry) return '';
+        let text = entry.message;
+        const list = Array.isArray(subs) ? subs : subs == null ? [] : [subs];
+        list.forEach((value, i) => {
+          text = text.split('$' + (i + 1)).join(String(value));
+        });
+        return text;
+      },
+      getUILanguage: () => window.HL_SHOT_LOCALE || 'ko',
+    },
   };
 })();

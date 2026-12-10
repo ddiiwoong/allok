@@ -5,7 +5,7 @@
  * MV3 워커는 언제든 잠들기 때문에 메모리 상태(배지 집계)는 깨져도 되는 값만 담는다.
  */
 
-importScripts('/src/lib/palette.js', '/src/lib/store.js');
+importScripts('/src/lib/i18n.js', '/src/lib/palette.js', '/src/lib/store.js');
 
 /** tabId -> (frameId -> 매치 수). 프레임마다 따로 세서 합한다. */
 const tabCounts = new Map();
@@ -91,7 +91,7 @@ function installMenu() {
   chrome.contextMenus.removeAll(() => {
     chrome.contextMenus.create({
       id: MENU_ID,
-      title: '"%s" 하이라이트에 추가',
+      title: hlMsg('contextMenuAdd'),
       contexts: ['selection'],
     });
   });

@@ -7,16 +7,128 @@
     "message": "Highlights the words you choose on every page you visit. Seven colors, whole word, regex, per-site off. Never edits the page HTML.",
     "description": "Store summary and the line shown in the extensions list. 132 character limit."
   },
-  "cmdToggle": {
-    "message": "Turn highlighting on or off",
-    "description": "Shortcut description (chrome://extensions/shortcuts)"
+  "cmdToggle": { "message": "Turn highlighting on or off", "description": "Shortcut description" },
+  "cmdNext": { "message": "Go to next match", "description": "Shortcut description" },
+  "cmdPrev": { "message": "Go to previous match", "description": "Shortcut description" },
+
+  "contextMenuAdd": {
+    "message": "Highlight \"%s\"",
+    "description": "Context menu. %s is the selected text Chrome substitutes; leave it as is."
   },
-  "cmdNext": {
-    "message": "Go to next match",
-    "description": "Shortcut description"
+
+  "colorYellow": { "message": "Yellow" },
+  "colorGreen": { "message": "Green" },
+  "colorBlue": { "message": "Blue" },
+  "colorPink": { "message": "Pink" },
+  "colorOrange": { "message": "Orange" },
+  "colorPurple": { "message": "Purple" },
+  "colorCyan": { "message": "Cyan" },
+
+  "stateOn": { "message": "On" },
+  "stateOff": { "message": "Off" },
+  "optWholeWord": { "message": "Whole word" },
+  "optCaseSensitive": { "message": "Case sensitive" },
+  "optRegex": { "message": "Regex" },
+  "actionDelete": { "message": "Delete" },
+  "openOptions": { "message": "Options" },
+
+  "popupMasterTitle": { "message": "Turn everything on or off (Alt+Shift+H)" },
+  "popupKeywordLabel": { "message": "Keyword to add" },
+  "popupKeywordPlaceholder": { "message": "Type a keyword and press Enter" },
+  "popupAdd": { "message": "Add" },
+  "popupPickColor": { "message": "Pick a color" },
+  "popupEmpty": {
+    "message": "No keywords yet. Type one above, or select text on a page and right-click to add it."
   },
-  "cmdPrev": {
-    "message": "Go to previous match",
-    "description": "Shortcut description"
+  "countNone": { "message": "No matches" },
+  "countMatches": { "message": "$1 matches", "placeholders": { "total": { "content": "$1" } } },
+  "countPosition": {
+    "message": "$2 of $1 matches",
+    "placeholders": { "total": { "content": "$1" }, "index": { "content": "$2" } }
+  },
+  "navPrev": { "message": "Previous match" },
+  "navNext": { "message": "Next match" },
+  "navPrevTitle": { "message": "Previous match (Alt+Shift+J)" },
+  "navNextTitle": { "message": "Next match (Alt+Shift+K)" },
+  "ruleGotoTitle": { "message": "Go to this keyword's next match" },
+  "flagWord": { "message": "word", "description": "Small badge on a rule row. Keep it short." },
+  "ruleTurnOn": { "message": "Turn on" },
+  "ruleTurnOff": { "message": "Turn off" },
+  "ruleTurnOnAria": { "message": "Turn on $1", "placeholders": { "keyword": { "content": "$1" } } },
+  "ruleTurnOffAria": { "message": "Turn off $1", "placeholders": { "keyword": { "content": "$1" } } },
+  "ruleDeleteAria": { "message": "Delete $1", "placeholders": { "keyword": { "content": "$1" } } },
+  "siteOffLabel": { "message": "Off here" },
+  "siteOffTitle": { "message": "Turn off on this site only" },
+  "siteOffHostTitle": {
+    "message": "Turn off on $1",
+    "placeholders": { "host": { "content": "$1" } }
+  },
+  "siteNone": { "message": "No site" },
+  "siteNoneTitle": { "message": "Does not apply to this page" },
+  "siteAllowlistMode": { "message": "Allow-list mode" },
+  "siteAllowlistModeTitle": {
+    "message": "$1 · while allow-list mode is on, change this in the options page",
+    "placeholders": { "host": { "content": "$1" } }
+  },
+  "noticeInactive": { "message": "Does not run on this page" },
+  "noticeUnsupported": {
+    "message": "This version of Chrome is not supported (105 or newer required)."
+  },
+  "noticeSiteOff": { "message": "Turned off on this site." },
+  "noticeAllOff": { "message": "Turned off everywhere." },
+  "noticeLocalOnly": {
+    "message": "Past the sync limit, so keywords are saved on this device only. Remove some to sync again."
+  },
+
+  "optionsTitle": { "message": "알록 — Options" },
+  "secKeywords": { "message": "Keywords" },
+  "keywordsHint": {
+    "message": "With regex on, what you type is used as the pattern. Whole word follows Unicode, so it works for Korean too."
+  },
+  "colOn": { "message": "On" },
+  "colKeyword": { "message": "Keyword" },
+  "colColor": { "message": "Color" },
+  "colCase": { "message": "Case" },
+  "addRow": { "message": "+ Add keyword" },
+  "newKeyword": { "message": "new keyword" },
+  "rowOnAria": { "message": "Enable $1", "placeholders": { "keyword": { "content": "$1" } } },
+  "rowTextPlaceholder": { "message": "Keyword or regular expression" },
+  "regexInvalid": { "message": "This regular expression cannot be parsed" },
+  "secScope": { "message": "Where it runs" },
+  "scopeAll": { "message": "All sites" },
+  "scopeBlocklist": { "message": "All but the list below" },
+  "scopeAllowlist": { "message": "Only the list below" },
+  "blocklistLabel": { "message": "Block list (one per line, subdomains included)" },
+  "allowlistLabel": { "message": "Allow list (one per line)" },
+  "secBehavior": { "message": "Behavior" },
+  "maxMatchesLabel": { "message": "Maximum matches per page" },
+  "maxMatchesHint": { "message": "An upper bound so a very long page does not stall." },
+  "showBadgeLabel": { "message": "Show the match count on the toolbar icon" },
+  "smoothScrollLabel": { "message": "Scroll smoothly when moving between matches" },
+  "openShortcuts": { "message": "Change shortcuts…" },
+  "shortcutsHint": {
+    "message": "Defaults: Alt+Shift+H toggle · Alt+Shift+K next · Alt+Shift+J previous"
+  },
+  "secBackup": { "message": "Backup" },
+  "exportJson": { "message": "Export (JSON)" },
+  "importBtn": { "message": "Import…" },
+  "saved": { "message": "Saved" },
+  "savedCount": { "message": "Saved · $1", "placeholders": { "count": { "content": "$1" } } },
+  "savedCountDropped": {
+    "message": "Saved · $1 ($2 blank rows skipped)",
+    "placeholders": { "count": { "content": "$1" }, "dropped": { "content": "$2" } }
+  },
+  "bannerLocalOnly": {
+    "message": "You have enough keywords to pass the cross-device sync limit (8KB per item). They are saved on this device only for now. Remove some keywords to sync again."
+  },
+  "exported": { "message": "Exported" },
+  "importNoRules": { "message": "no rules array" },
+  "importAdded": {
+    "message": "Added $1 keywords",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "importFailed": {
+    "message": "Import failed: $1",
+    "placeholders": { "reason": { "content": "$1" } }
   }
 }

@@ -42,7 +42,8 @@ src/content/highlight.css  ::highlight() 규칙. palette.js 의 bg/fg 와 값이
 src/popup/                 툴바 팝업(키워드 추가·삭제, 매치 이동, 사이트 끄기)
 src/options/               설정 페이지(사이트 모드, 목록, 내보내기·가져오기)
 src/background/            서비스 워커(컨텍스트 메뉴, 단축키, 배지)
-_locales/ko · en           이름과 설명, 단축키 설명. 이름(extName)은 두 지역 모두 '알록'
+src/lib/i18n.js            hlMsg 와 data-i18n 채우기. 화면 문구는 전부 _locales 에서 온다
+_locales/ko · en           화면 문구 전부. 이름(extName)은 두 지역 모두 '알록'
 tests/                     시험. 확장 꾸러미에는 들어가지 않는다
 tools/make-icons.swift     아이콘 PNG 4장 생성(CoreGraphics, macOS)
 ```
@@ -71,9 +72,35 @@ npm test        # 또는 node --test tests/
 - `tests/storage-fallback.test.mjs` — 동기화 한도를 넘었을 때의 저장 대체 경로
 - `tests/sources.test.mjs` — 파일 사이의 약속(팔레트 ↔ `highlight.css`, 매니페스트 ↔ `_locales`,
   전역에 올라오지 않는 이름 사용)
+- `tests/i18n.test.mjs` — 두 지역의 키 집합, HTML·코드가 쓰는 키의 존재, 치환 자리 수,
+  안 쓰는 키, **화면 문구에 한글이 박혀 있지 않은지**
 
 `storage-fallback.test.mjs` 의 마지막 시험은 대체 경로를 없앤 변종을 올려 **값이 실제로
 사라지는 것**을 확인한다. 그 시험이 빨갛게 되지 않으면 나머지 시험이 헛도는 것이다.
+
+## 지역화
+
+화면에 보이는 글자는 **하나도 소스에 박혀 있지 않다.** 모두 `_locales/<지역>/messages.json` 에서
+온다. 지금 들어 있는 지역은 한국어와 영어다.
+
+- HTML 은 `data-i18n="키"` 를 달고, `src/lib/i18n.js` 의 `hlApplyI18n()` 이 열릴 때 채운다.
+  속성은 `data-i18n-title` · `data-i18n-placeholder` · `data-i18n-aria` 를 쓴다
+- 자바스크립트는 `hlMsg('키')` 로 읽는다. 치환은 `hlMsg('키', [값1, 값2])`
+- 색 이름은 팔레트에 `nameKey` 로만 들고, 화면에 보일 때 푼다
+- 없는 키는 빈 글자가 아니라 **키 이름**이 나온다. 조용히 비는 것보다 눈에 띄는 쪽이 낫다
+
+**이름은 어느 지역에서나 `알록` 이다.** 제품명은 한글이 기본이므로 `extName` 을 번역하지 않는다.
+
+지역을 더하려면 `_locales/<코드>/messages.json` 을 한국어 파일과 **같은 키 집합**으로 만들면
+된다. `npm test` 가 키가 빠졌는지, 치환 자리 수가 다른지, 소스에 글자가 박혔는지 본다.
+
+영어 화면을 눈으로 보려면:
+
+```
+LOCALE=en bash store/shots/make-shots.sh   # store/shots/build/popup.png · options.png
+```
+
+한국어가 아닐 때는 스토어 스크린샷을 덮지 않고 쪽 렌더만 남긴다.
 
 ## 스토어 제출
 

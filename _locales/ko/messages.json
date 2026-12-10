@@ -7,16 +7,120 @@
     "message": "정해 둔 낱말을 모든 페이지에서 찾아 색칠합니다. 색 일곱 가지 · 단어 단위 · 정규식 · 사이트별 끄기. 페이지의 HTML 을 건드리지 않습니다.",
     "description": "스토어 요약과 확장 목록에 보이는 설명. 132자 제한."
   },
-  "cmdToggle": {
-    "message": "하이라이트 켜기/끄기",
-    "description": "단축키 설명 (chrome://extensions/shortcuts)"
+  "cmdToggle": { "message": "하이라이트 켜기/끄기", "description": "단축키 설명" },
+  "cmdNext": { "message": "다음 매치로 이동", "description": "단축키 설명" },
+  "cmdPrev": { "message": "이전 매치로 이동", "description": "단축키 설명" },
+
+  "contextMenuAdd": {
+    "message": "\"%s\" 하이라이트에 추가",
+    "description": "우클릭 메뉴. %s 는 Chrome 이 넣는 선택한 글자이므로 그대로 둔다."
   },
-  "cmdNext": {
-    "message": "다음 매치로 이동",
-    "description": "단축키 설명"
+
+  "colorYellow": { "message": "노랑" },
+  "colorGreen": { "message": "초록" },
+  "colorBlue": { "message": "파랑" },
+  "colorPink": { "message": "분홍" },
+  "colorOrange": { "message": "주황" },
+  "colorPurple": { "message": "보라" },
+  "colorCyan": { "message": "청록" },
+
+  "stateOn": { "message": "켜짐" },
+  "stateOff": { "message": "꺼짐" },
+  "optWholeWord": { "message": "단어 단위" },
+  "optCaseSensitive": { "message": "대소문자 구분" },
+  "optRegex": { "message": "정규식" },
+  "actionDelete": { "message": "삭제" },
+  "openOptions": { "message": "설정" },
+
+  "popupMasterTitle": { "message": "전체 켜기/끄기 (Alt+Shift+H)" },
+  "popupKeywordLabel": { "message": "추가할 키워드" },
+  "popupKeywordPlaceholder": { "message": "키워드를 입력하고 Enter" },
+  "popupAdd": { "message": "추가" },
+  "popupPickColor": { "message": "색 고르기" },
+  "popupEmpty": {
+    "message": "키워드가 없습니다. 위에 입력하거나, 페이지에서 글자를 선택하고 우클릭해 추가하세요."
   },
-  "cmdPrev": {
-    "message": "이전 매치로 이동",
-    "description": "단축키 설명"
+  "countNone": { "message": "매치 0개" },
+  "countMatches": { "message": "매치 $1개", "placeholders": { "total": { "content": "$1" } } },
+  "countPosition": {
+    "message": "매치 $1개 · $2번째",
+    "placeholders": { "total": { "content": "$1" }, "index": { "content": "$2" } }
+  },
+  "navPrev": { "message": "이전 매치" },
+  "navNext": { "message": "다음 매치" },
+  "navPrevTitle": { "message": "이전 매치 (Alt+Shift+J)" },
+  "navNextTitle": { "message": "다음 매치 (Alt+Shift+K)" },
+  "ruleGotoTitle": { "message": "이 키워드의 다음 매치로 이동" },
+  "flagWord": { "message": "단어", "description": "규칙 줄에 붙는 작은 표식. 짧게." },
+  "ruleTurnOn": { "message": "켜기" },
+  "ruleTurnOff": { "message": "끄기" },
+  "ruleTurnOnAria": { "message": "$1 켜기", "placeholders": { "keyword": { "content": "$1" } } },
+  "ruleTurnOffAria": { "message": "$1 끄기", "placeholders": { "keyword": { "content": "$1" } } },
+  "ruleDeleteAria": { "message": "$1 삭제", "placeholders": { "keyword": { "content": "$1" } } },
+  "siteOffLabel": { "message": "이 사이트 끄기" },
+  "siteOffTitle": { "message": "이 사이트에서만 끄기" },
+  "siteOffHostTitle": { "message": "$1 에서 끄기", "placeholders": { "host": { "content": "$1" } } },
+  "siteNone": { "message": "사이트 없음" },
+  "siteNoneTitle": { "message": "이 페이지에는 적용되지 않습니다" },
+  "siteAllowlistMode": { "message": "허용 목록 모드" },
+  "siteAllowlistModeTitle": {
+    "message": "$1 · 허용 목록 모드에서는 설정 페이지에서 바꿉니다",
+    "placeholders": { "host": { "content": "$1" } }
+  },
+  "noticeInactive": { "message": "이 페이지에서는 동작하지 않습니다" },
+  "noticeUnsupported": { "message": "이 Chrome 버전은 지원되지 않습니다 (105 이상 필요)." },
+  "noticeSiteOff": { "message": "이 사이트에서는 꺼져 있습니다." },
+  "noticeAllOff": { "message": "전체가 꺼져 있습니다." },
+  "noticeLocalOnly": {
+    "message": "동기화 한도를 넘어 이 기기에만 저장됩니다. 키워드를 줄이면 다시 동기화됩니다."
+  },
+
+  "optionsTitle": { "message": "알록 설정" },
+  "secKeywords": { "message": "키워드" },
+  "keywordsHint": {
+    "message": "정규식을 켜면 입력한 글자가 그대로 패턴이 됩니다. 단어 단위는 유니코드 기준이라 한글에도 적용됩니다."
+  },
+  "colOn": { "message": "사용" },
+  "colKeyword": { "message": "키워드" },
+  "colColor": { "message": "색" },
+  "colCase": { "message": "대소문자" },
+  "addRow": { "message": "+ 키워드 추가" },
+  "newKeyword": { "message": "새 키워드" },
+  "rowOnAria": { "message": "$1 사용", "placeholders": { "keyword": { "content": "$1" } } },
+  "rowTextPlaceholder": { "message": "키워드 또는 정규식" },
+  "regexInvalid": { "message": "정규식을 해석할 수 없습니다" },
+  "secScope": { "message": "적용 범위" },
+  "scopeAll": { "message": "모든 사이트" },
+  "scopeBlocklist": { "message": "아래 목록만 제외" },
+  "scopeAllowlist": { "message": "아래 목록에서만" },
+  "blocklistLabel": { "message": "제외 목록 (한 줄에 하나, 서브도메인 포함)" },
+  "allowlistLabel": { "message": "허용 목록 (한 줄에 하나)" },
+  "secBehavior": { "message": "동작" },
+  "maxMatchesLabel": { "message": "페이지당 최대 매치 수" },
+  "maxMatchesHint": { "message": "아주 긴 페이지가 멈추는 것을 막는 상한입니다." },
+  "showBadgeLabel": { "message": "툴바 아이콘에 매치 개수 표시" },
+  "smoothScrollLabel": { "message": "이동할 때 부드럽게 스크롤" },
+  "openShortcuts": { "message": "단축키 변경…" },
+  "shortcutsHint": {
+    "message": "기본값: Alt+Shift+H 켜고 끄기 · Alt+Shift+K 다음 · Alt+Shift+J 이전"
+  },
+  "secBackup": { "message": "백업" },
+  "exportJson": { "message": "내보내기 (JSON)" },
+  "importBtn": { "message": "가져오기…" },
+  "saved": { "message": "저장됨" },
+  "savedCount": { "message": "저장됨 · $1개", "placeholders": { "count": { "content": "$1" } } },
+  "savedCountDropped": {
+    "message": "저장됨 · $1개 (빈 줄 $2개 제외)",
+    "placeholders": { "count": { "content": "$1" }, "dropped": { "content": "$2" } }
+  },
+  "bannerLocalOnly": {
+    "message": "키워드가 많아 기기 간 동기화 한도(항목당 8KB)를 넘었습니다. 지금은 이 기기에만 저장됩니다. 키워드를 줄이면 다시 동기화됩니다."
+  },
+  "exported": { "message": "내보냈습니다" },
+  "importNoRules": { "message": "rules 배열이 없습니다" },
+  "importAdded": { "message": "키워드 $1개 추가", "placeholders": { "count": { "content": "$1" } } },
+  "importFailed": {
+    "message": "가져오기 실패: $1",
+    "placeholders": { "reason": { "content": "$1" } }
   }
 }
