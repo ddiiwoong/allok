@@ -1,7 +1,7 @@
 {
   "extName": {
-    "message": "알록",
-    "description": "Deliberately NOT translated. The product name is Korean in every locale; 'Allok' is only the Latin spelling used in URLs and file names."
+    "message": "알록 (Allok)",
+    "description": "The product name is Korean and comes first. The Latin spelling is appended only so English readers can say and type it. Do not drop the Korean part."
   },
   "extDesc": {
     "message": "Highlights the words you choose on every page you visit. Seven colors, whole word, regex, per-site off. Never edits the page HTML.",

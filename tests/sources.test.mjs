@@ -120,11 +120,26 @@ test('매니페스트의 메시지 키가 모든 지역에 있다', () => {
   }
 });
 
-test('확장 이름은 어느 지역에서나 한글 그대로다', () => {
-  // 제품명은 한글이 기본이다. 로마자는 주소와 파일 이름에만 쓴다.
+test('확장 이름은 어느 지역에서나 한글로 시작한다', () => {
+  // 제품명은 한글이 기본이다. 영어 지역은 읽을 방법으로 로마자를 덧붙일 수 있지만,
+  // 한글을 떼거나 로마자만 두는 것은 안 된다. 기본 지역은 한글만 쓴다.
   const locales = readdirSync(join(ROOT, '_locales'));
-  const names = locales.map((l) => JSON.parse(readSource(join('_locales', l, 'messages.json'))).extName.message);
-  assert.deepEqual([...new Set(names)], ['알록'], `지역마다 이름이 다르다: ${names.join(', ')}`);
+  const manifest = JSON.parse(readSource('manifest.json'));
+  for (const locale of locales) {
+    const name = JSON.parse(readSource(join('_locales', locale, 'messages.json'))).extName.message;
+    assert.ok(name.startsWith('알록'), `${locale} 의 이름이 한글로 시작하지 않는다: ${name}`);
+    if (locale === manifest.default_locale) {
+      assert.equal(name, '알록', '기본 지역의 이름에는 군더더기를 붙이지 않는다');
+    }
+  }
+});
+
+test('이름 검사가 실제로 잡는지 — 로마자만 두면 걸린다', () => {
+  const bad = ['Allok', 'allok', 'Allok (알록)'];
+  for (const name of bad) {
+    assert.ok(!name.startsWith('알록'), `${name} 은 걸러져야 한다`);
+  }
+  assert.ok('알록 (Allok)'.startsWith('알록'), '한글이 앞에 오면 통과해야 한다');
 });
 
 test('매니페스트가 가리키는 파일이 모두 있다', () => {
