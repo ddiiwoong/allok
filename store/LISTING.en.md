@@ -1,9 +1,10 @@
 # Allok — Chrome Web Store listing (English)
 
 English copy for the store listing. The Korean original is `store/LISTING.md`; it stays the primary
-listing. The product name is Korean by design, so the item is called **알록 (Allok)** in this locale:
-the Korean name comes first and the Latin spelling is appended only so English readers can say and
-type it. Lowercase `allok` remains the spelling used in URLs, repository and file names.
+listing. In this locale the item is called **Allok (알록)**: the Latin spelling leads so English
+readers can find and type it, with the Korean name kept in parentheses. The product's canonical name
+is the Korean `알록` in the default locale, and lowercase `allok` remains the spelling used in URLs,
+repository and file names.
 
 ## How this locale is enabled
 
@@ -15,10 +16,10 @@ That is in place now. The package carries `_locales/ko` and `_locales/en`, the m
 `"default_locale": "ko"` and reads its name and description from message keys, so the dashboard shows
 an English locale and the copy below goes there.
 
-`extName` starts with the Korean `알록` in **every** locale: `알록` for Korean readers and
-`알록 (Allok)` for English ones. That keeps the product name Korean while still being pronounceable,
-and everything else follows the reader's language. Since the manifest's `name` is `__MSG_extName__`,
-this is also the name shown on the store listing for each locale.
+`extName` carries the Korean `알록` in **every** locale, and only the order follows the reader:
+`알록` for Korean, `Allok (알록)` for English. Since the manifest's `name` is `__MSG_extName__`, this
+is also the name shown on the store listing for each locale. Everything else — summary, description,
+and the extension's own UI — follows the reader's language too.
 
 The extension's own UI is translated too: the popup and the options page read every string from
 `_locales`, so a browser set to English shows an English UI. Only the name keeps its Korean form.
@@ -30,7 +31,7 @@ The extension's own UI is translated too: the popup and the options page read ev
 Comes from the manifest, not from this tab — it is `extName` in `_locales/en/messages.json`.
 
 ```
-알록 (Allok)
+Allok (알록)
 ```
 
 ### Summary (132 character limit; the line below is 130)

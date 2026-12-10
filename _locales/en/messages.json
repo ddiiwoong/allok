@@ -1,7 +1,7 @@
 {
   "extName": {
-    "message": "알록 (Allok)",
-    "description": "The product name is Korean and comes first. The Latin spelling is appended only so English readers can say and type it. Do not drop the Korean part."
+    "message": "Allok (알록)",
+    "description": "English readers see the Latin spelling first so they can find and type it; the Korean name stays in parentheses. The canonical name is the Korean one in the default locale. Never drop the Korean part."
   },
   "extDesc": {
     "message": "Highlights the words you choose on every page you visit. Seven colors, whole word, regex, per-site off. Never edits the page HTML.",
@@ -80,7 +80,7 @@
     "message": "Past the sync limit, so keywords are saved on this device only. Remove some to sync again."
   },
 
-  "optionsTitle": { "message": "알록 — Options" },
+  "optionsTitle": { "message": "Allok (알록) — Options" },
   "secKeywords": { "message": "Keywords" },
   "keywordsHint": {
     "message": "With regex on, what you type is used as the pattern. Whole word follows Unicode, so it works for Korean too."
